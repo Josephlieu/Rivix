@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
-import { isAdminUser, isRepUser, homePathFor } from '@/lib/admin-auth';
+import { isAdminUser, isRepUser, isSupplierUser, homePathFor } from '@/lib/admin-auth';
 import { readAdminSession, adminNextStep } from '@/lib/admin-session';
 import { supabasePublicKey } from '@/lib/supabase-keys';
 
@@ -126,12 +126,40 @@ export async function proxy(request: NextRequest) {
       return NextResponse.redirect(loginUrl);
     }
 
-    // The portal is for customers only. A rep or admin who opens a /portal address goes to their own area (/rep or
-    // /admin, where the admin's two-step check applies) instead of seeing an empty customer portal.
-    if (isRepUser(user) || isAdminUser(user)) {
+    // The portal is for customers only. A rep, admin or supplier who opens a /portal address goes to their own area
+    // (/rep, /admin or /supplier, where the two-step checks apply) instead of seeing an empty customer portal.
+    if (isRepUser(user) || isAdminUser(user) || isSupplierUser(user)) {
       return NextResponse.redirect(new URL(homePathFor(user), request.url));
     }
 
+    return response;
+  }
+
+  // Supplier Hub (2026-11-27): suppliers only, and only after their two-step sign-in (aal2). Anyone else goes to their own
+  // area; a signed-out visitor goes to the supplier sign-in. Approval, suspension and the NDA are checked by the pages and
+  // by every supplier API (supplier-session.ts).
+  if (pathname === '/supplier' || pathname.startsWith('/supplier/')) {
+    let response = NextResponse.next({ request });
+    const supabase = createServerClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      supabasePublicKey(),
+      {
+        cookies: {
+          getAll() {
+            return request.cookies.getAll();
+          },
+          setAll(cookiesToSet) {
+            cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+            response = NextResponse.next({ request });
+            cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+          },
+        },
+      }
+    );
+    const s = await readAdminSession(supabase); // the validated user and their assurance level (works for any role)
+    if (!s.user) return NextResponse.redirect(new URL('/supplier-login', request.url));
+    if (!isSupplierUser(s.user)) return NextResponse.redirect(new URL(homePathFor(s.user), request.url));
+    if (s.aal !== 'aal2') return NextResponse.redirect(new URL('/supplier-mfa', request.url));
     return response;
   }
 
@@ -139,5 +167,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/portal/:path*', '/rep/:path*'],
+  matcher: ['/admin/:path*', '/portal/:path*', '/rep/:path*', '/supplier', '/supplier/:path*'],
 };

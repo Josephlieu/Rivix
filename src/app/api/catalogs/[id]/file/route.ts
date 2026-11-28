@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isSupplierUser } from '@/lib/admin-auth';
 import { createSupabaseServerClient } from '@/lib/supabase-server';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { CATALOG_BUCKET } from '@/lib/catalogs';
@@ -11,6 +12,8 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
+  // Supplier Hub logins (2026-11-28) are signed in too, but this is a customer, rep and admin route: refused.
+  if (isSupplierUser(user)) return NextResponse.json({ error: 'Not available to supplier accounts.' }, { status: 403 });
 
   const { data: cat } = await supabase.from('catalogs').select('file_path, file_name').eq('id', id).maybeSingle();
   if (!cat) return NextResponse.json({ error: 'Not found' }, { status: 404 });

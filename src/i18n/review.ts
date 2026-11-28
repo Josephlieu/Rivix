@@ -11,7 +11,7 @@ export const isProtected = (key: string) => PROTECTED_PREFIXES.some((p) => key.s
 /** Namespaces each locale must translate completely (en-US only overrides spellings; everything else falls back). */
 export const REQUIRED_NAMESPACES: Partial<Record<Locale, string[]>> = {
   'fr-CA': ['common', 'switcher', 'staff', 'home', 'certification', 'login', 'forgot', 'reset', 'notFound'],
-  'zh-CN': ['switcher'],
+  'zh-CN': ['switcher', 'supplier', 'nda'],
 };
 export type ReviewFile = { keys: Record<string, { status: 'needs_review' | 'reviewed'; by: string; date: string }> };
 

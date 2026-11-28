@@ -16,7 +16,11 @@ let pass = 0, fail = 0;
 const failed = [];
 for (const f of files) {
   // The loader lets tests import the app's TypeScript source directly (relative imports without extensions).
-  const r = spawnSync('node', ['--experimental-strip-types', '--no-warnings', '--import', path.join(dir, 'ts-resolve.mjs'), path.join(dir, f)], { encoding: 'utf8', timeout: 5 * 60 * 1000 });
+  // 5 minutes per file, unless the file says otherwise near its top ("// e2e-time-limit: N min", at most 15): a few live
+  // files make hundreds of calls to the remote test database (1-2 s each). A stall still fails, it just fails later.
+  const head = fs.readFileSync(path.join(dir, f), 'utf8').slice(0, 4000);
+  const mins = Math.min(15, Number(head.match(/^\/\/ e2e-time-limit: (\d+) min/m)?.[1] ?? 5));
+  const r = spawnSync('node', ['--experimental-strip-types', '--no-warnings', '--import', path.join(dir, 'ts-resolve.mjs'), path.join(dir, f)], { encoding: 'utf8', timeout: mins * 60 * 1000 });
   const out = (r.stdout || '') + (r.stderr || '');
   const p = (out.match(/^PASS/gm) || []).length;
   // A test that was killed (5-minute limit or a signal), could not start, or exited non-zero is a failure. Node gives
@@ -26,7 +30,7 @@ for (const f of files) {
   const crashed = !timedOut && (r.status !== 0 || r.signal || r.error);
   const bad = (out.match(/^FAIL|^ERROR/gm) || []).length + (timedOut || crashed ? 1 : 0);
   pass += p; fail += bad;
-  const note = timedOut ? ', TIMED OUT after 5 min (cleanup did not run; check the test project for leftover zz- data)' : crashed ? `, stopped (${r.signal || r.error?.message || `exit ${r.status}`})` : '';
+  const note = timedOut ? `, TIMED OUT after ${mins} min (cleanup did not run; check the test project for leftover zz- data)` : crashed ? `, stopped (${r.signal || r.error?.message || `exit ${r.status}`})` : '';
   console.log(`${bad ? '✗' : '✓'} ${f}  (${p} passed${bad ? `, ${bad} FAILED` : ''}${note})`);
   if (bad) { failed.push(f); console.log(out.split('\n').filter((l) => /^FAIL|^ERROR/.test(l)).join('\n')); }
 }

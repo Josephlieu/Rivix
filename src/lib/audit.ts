@@ -76,11 +76,46 @@ export const AUDIT_ACTIONS = {
   'family_standard.remove': 'Standard removed from a product family',
   'catalog_settings.edit': 'Catalogue settings changed',
   'sample_request.decide': 'Sample request sent or declined',
+  'supplier_invite.create': 'Supplier invite created',
+  'supplier_invite.revoke': 'Supplier invite revoked',
+  'supplier_invite.accept': 'Supplier invite used (login created, pending approval)',
+  'supplier_user.approve': 'Supplier login approved',
+  'supplier_user.suspend': 'Supplier login suspended',
+  'supplier_user.reactivate': 'Supplier login reactivated',
+  'supplier_user.delete': 'Pending supplier login deleted',
+  'nda.create': 'NDA version drafted',
+  'nda.edit': 'NDA draft edited',
+  'nda.delete': 'NDA draft deleted',
+  'nda.publish': 'NDA version published',
+  'nda.accept': 'NDA accepted by a supplier',
+  'rfq.create': 'RFQ created',
+  'rfq.edit': 'RFQ edited',
+  'rfq.text_check': 'RFQ text checked (no customer details)',
+  'rfq.open': 'RFQ opened for bids',
+  'rfq.close': 'RFQ closed',
+  'rfq.cancel': 'RFQ cancelled',
+  'rfq.extend': 'RFQ deadline extended',
+  'rfq.cost_assumptions': 'RFQ cost assumptions saved',
+  'rfq.evaluate': 'RFQ bids evaluated',
+  'rfq_file.upload': 'RFQ file added',
+  'rfq_file.release': 'RFQ file released to suppliers (checked, no customer details)',
+  'rfq_file.withdraw': 'RFQ file withdrawn',
+  'rfq_file.delete': 'Unreleased RFQ file deleted',
+  'rfq_invitation.add': 'Supplier invited to an RFQ',
+  'rfq_invitation.revoke': 'Supplier invitation revoked',
+  'rfq_invitation.remove': 'Unused supplier invitation removed',
+  'bid.submit': 'Bid submitted (new revision)',
+  'bid_document.upload': 'Bid document uploaded',
+  'bid_document.verify': 'Bid document verified',
+  'bid_document.reject': 'Bid document rejected',
+  'award.create': 'RFQ awarded',
+  'award.approve': 'RFQ award approved by a second admin',
+  'sourcing_settings.edit': 'Sourcing settings changed',
 } as const;
 export type AuditAction = keyof typeof AUDIT_ACTIONS;
 export const isAuditAction = (v: unknown): v is AuditAction => typeof v === 'string' && Object.prototype.hasOwnProperty.call(AUDIT_ACTIONS, v);
 
-export type AuditRole = 'admin' | 'rep' | 'customer' | 'system';
+export type AuditRole = 'admin' | 'rep' | 'customer' | 'system' | 'supplier';
 export interface AuditActor { userId: string | null; role: AuditRole; email: string | null }
 export interface AuditEntry {
   action: AuditAction;

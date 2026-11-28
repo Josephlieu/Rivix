@@ -13,7 +13,7 @@ export default async function AdminRequestsPage() {
         <h1 className="text-2xl font-bold text-slate-900">Customer requests</h1>
         <p className="text-slate-500">Reorders and quote requests from every customer. Requests from customers without a rep are yours to handle.</p>
       </div>
-      <RequestsBoard rows={rows} newOrderPath="/admin/orders/new" orderPath="/admin/orders" />
+      <RequestsBoard rows={rows} newOrderPath="/admin/orders/new" orderPath="/admin/orders" rfq />
       {/* Every customer's submitted sample requests (2026-11-26). Unsubmitted quote carts are never shown. */}
       <SampleRequests endpoint="/api/admin/sample-requests" canDecide />
     </div>

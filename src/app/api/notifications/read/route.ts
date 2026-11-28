@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isSupplierUser } from '@/lib/admin-auth';
 import { createSupabaseServerClient } from '@/lib/supabase-server';
 import { createAdminClient } from '@/lib/supabase-admin';
 
@@ -7,6 +8,8 @@ export async function POST(req: NextRequest) {
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
+  // Supplier Hub logins (2026-11-28) are signed in too, but this is a customer, rep and admin route: refused.
+  if (isSupplierUser(user)) return NextResponse.json({ error: 'Not available to supplier accounts.' }, { status: 403 });
 
   const body = await req.json().catch(() => ({}));
   const admin = createAdminClient();

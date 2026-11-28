@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isSupplierUser } from '@/lib/admin-auth';
 import { createSupabaseServerClient } from '@/lib/supabase-server';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { readAdminSession, TWO_STEP_REQUIRED } from '@/lib/admin-session';
@@ -16,6 +17,8 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ docI
   const s = await readAdminSession(supabase);
   const user = s.user;
   if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
+  // Supplier Hub logins (2026-11-28) are signed in too, but this is a customer, rep and admin route: refused.
+  if (isSupplierUser(user)) return NextResponse.json({ error: 'Not available to supplier accounts.' }, { status: 403 });
   // An admin gets any document, but only after the two-step sign-in.
   if (s.isAdmin && !s.trusted) return NextResponse.json({ error: TWO_STEP_REQUIRED, code: 'mfa_required' }, { status: 401 });
 
@@ -37,7 +40,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ docI
         .eq('customers.rep_id', rep.id)
         .maybeSingle();
       filePath = data?.file_path ?? null;
-      fileName = (data as any)?.file_name ?? null;
+      fileName = data?.file_name ?? null;
     } else {
       // Customer: the browser-session client only sees their own rows.
       const { data } = await supabase.from('documents').select('file_path, file_name').eq('id', docId).maybeSingle();

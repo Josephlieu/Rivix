@@ -2,10 +2,10 @@
 // API exactly as the browser can (publishable key + their own session), after 90-harden-grants.sql.
 //   - the allowed columns of the 10 readable tables read fine (and the customer's own rows come back);
 //   - every other column of those tables is refused with a permission error, and so is select('*');
-//   - the other 35 public tables (including account_change_requests, order_requests, templates, template_versions, audit_log,
-//     and the 7 supplier and product record tables)
+//   - the other 51 public tables (including account_change_requests, order_requests, templates, template_versions, audit_log,
+//     the 7 supplier and product record tables and the 16 Supplier Hub tables)
 //     are refused completely;
-//   - no insert, update or delete on any of the 36 tables;
+//   - no insert, update or delete on any of the 61 tables;
 //   - no function can be called through rpc except the two policy helpers (revoke_user_sessions and the rest refused);
 //   - anon gets nothing at all;
 //   - every portal, rep and admin page loads in headless Chrome with no refused database call and no page error, and
@@ -62,6 +62,8 @@ const ALL = {
 // 2026-11-21 (approved): the 7 supplier and product record tables added (36 tables); admin only, through server routes.
 // 2026-11-26 (approved): the 8 customer catalogue tables added (44 tables); server routes only, carts private to the customer.
 // 2026-11-27 (approved, within 44 -> 62): user_preferences added (45 tables); the saved language, through /api/me/locale only.
+// 2026-11-28 (approved: column-grants to 61): the 16 Supplier Hub tables added (61 tables); server routes only. A supplier login is
+// "authenticated" too, and gets nothing (supplier-hub.test.mjs checks it with a real supplier session).
 const CLOSED = {
   account_change_requests: 'id', order_requests: 'id', templates: 'key', template_versions: 'template_key', catalog_changes: 'id',
   garment_categories: 'key', garment_types: 'key', hiring_candidates: 'id', hiring_settings: 'id', link_reads: 'id', rep_activity: 'id',
@@ -70,6 +72,8 @@ const CLOSED = {
   suppliers: 'id', supplier_contacts: 'id', products: 'id', product_suppliers: 'product_id', standards: 'id', product_compliance: 'id', certificates: 'id',
   product_families: 'id', family_images: 'id', family_standards: 'family_id', catalog_settings: 'id', quote_drafts: 'id', quote_draft_lines: 'id',
   saved_families: 'customer_id', sample_requests: 'id', user_preferences: 'user_id',
+  supplier_users: 'user_id', supplier_invites: 'id', supplier_access_attempts: 'id', nda_versions: 'id', nda_acceptances: 'id', rfqs: 'id', rfq_admin: 'rfq_id',
+  rfq_standards: 'rfq_id', rfq_files: 'id', rfq_invitations: 'rfq_id', bids: 'id', bid_revisions: 'id', bid_documents: 'id', bid_evaluations: 'id', awards: 'id', sourcing_settings: 'id',
 };
 const TABLES = { ...Object.fromEntries(Object.entries(ALLOWED).map(([t, c]) => [t, c[0]])), ...CLOSED };
 // Functions nobody but the service role may call (rpc arguments are only there so PostgREST finds the function).
@@ -80,8 +84,12 @@ const CLOSED_FUNCTIONS = [
   ['generate_customer_code', {}], ['generate_order_code', {}], ['generate_rep_code', {}], ['generate_replication_code', {}],
   ['log_order_status', {}], ['set_updated_at', {}], ['rls_auto_enable', {}], ['replications_delete_guard', {}],
   ['family_images_limit', {}], ['quote_draft_lines_limit', {}], ['sample_requests_limit_open', {}],
+  // 2026-11-28: the Supplier Hub guard functions and the test-only cleanup (which exists on the test project only).
+  ['rfq_guard', {}], ['bid_window_guard', {}], ['bid_identity_guard', {}], ['history_is_append_only', {}], ['nda_published_guard', {}],
+  ['rfq_file_guard', {}], ['rfq_invitation_guard', {}], ['supplier_user_guard', {}],
+  ['delete_test_supplier_hub_data', { p_rfq_ids: [], p_supplier_ids: [], p_user_ids: [] }],
 ];
-ok('the test\'s column lists match the plan (10 tables; every allowed column is a real column)', Object.keys(ALLOWED).every((t) => ALLOWED[t].every((c) => ALL[t].includes(c))) && Object.keys(TABLES).length === 45);
+ok('the test\'s column lists match the plan (10 tables; every allowed column is a real column)', Object.keys(ALLOWED).every((t) => ALLOWED[t].every((c) => ALL[t].includes(c))) && Object.keys(TABLES).length === 61);
 
 // A refusal from the database's rights: 42501 "permission denied for ...". Row security's own refusal ("new row violates
 // row-level security policy", also 42501) does NOT count: this test is about the rights. For rpc, PostgREST may also say
@@ -134,11 +142,11 @@ async function checkRole(who, c, { ownRows = {}, mustBeAbleToCallHelpers }) {
   ok(`${who}: select('*') is refused on the ${withHidden.length} tables with a hidden column`, star.length === 0 && withHidden.length === (who === 'anon' ? 10 : 9), star.join('; '));
   if (who !== 'anon') { const ps = await c.from('product_specs').select('*').limit(1); ok(`${who}: select('*') on product_specs (no hidden column) works`, !ps.error, code(ps)); }
 
-  // 3. The other 35 tables: refused.
+  // 3. The other 51 tables: refused.
   const open = (await pool(Object.entries(CLOSED), async ([tbl, col]) => { const r = await c.from(tbl).select(col).limit(1); return denied(r) ? null : `${tbl} (${code(r)})`; })).filter(Boolean);
-  ok(`${who}: the 35 other tables are refused (incl. account_change_requests, order_requests, templates, template_versions, audit_log, the 7 product record tables, the 8 catalogue tables, user_preferences)`, open.length === 0, open.join('; '));
+  ok(`${who}: the ${Object.keys(CLOSED).length} other tables are refused (incl. account_change_requests, order_requests, templates, template_versions, audit_log, the 7 product record tables, the 8 catalogue tables, user_preferences, the 16 Supplier Hub tables)`, open.length === 0, open.join('; '));
 
-  // 4. Writes on all 36 tables: refused (insert, update, delete). The values never reach a row: the right is checked first.
+  // 4. Writes on all 61 tables: refused (insert, update, delete). The values never reach a row: the right is checked first.
   // (Each filter matches no row: the first column is never empty. A write that got through would change nothing.)
   // rep_signup_attempts.id is "generated always": writing it is refused before rights are checked, so use ip_hash there.
   // audit_log.id too (2026-11-21): use note there.
@@ -149,7 +157,7 @@ async function checkRole(who, c, { ownRows = {}, mustBeAbleToCallHelpers }) {
     ['delete', tbl, () => c.from(tbl).delete().is(col, null)],
   ]);
   const writes = (await pool(attempts, async ([k, tbl, run]) => { const r = await run(); return denied(r) ? null : `${k} ${tbl} (${code(r)})`; })).filter(Boolean);
-  ok(`${who}: insert, update and delete are refused on all 36 tables`, writes.length === 0, writes.slice(0, 8).join('; '));
+  ok(`${who}: insert, update and delete are refused on all ${Object.keys(WRITE_COL).length} tables`, writes.length === 0, writes.slice(0, 8).join('; '));
 
   // 5. Functions through rpc.
   const called = (await pool(CLOSED_FUNCTIONS, async ([fn, args]) => { const r = await c.rpc(fn, args); return rpcRefused(r) ? null : `${fn} (${code(r)})`; })).filter(Boolean);

@@ -16,7 +16,9 @@ export interface BoardRow {
 
 // Customer reorders and quote requests for the rep (their customers) or the admin (everyone): open ones first, with
 // "Create order" (the pre-filled New Order form) and "Decline" (with a reason the customer sees).
-export default function RequestsBoard({ rows, newOrderPath, orderPath }: { rows: BoardRow[]; newOrderPath: string; orderPath: string }) {
+// `rfq` (admin only, 2026-11-28): a "Create RFQ" button per item, which starts a draft RFQ for suppliers from that item
+// (no customer name is copied; the RFQ cannot open until an admin ticks "checked text, no customer details").
+export default function RequestsBoard({ rows, newOrderPath, orderPath, rfq = false }: { rows: BoardRow[]; newOrderPath: string; orderPath: string; rfq?: boolean }) {
   const router = useRouter();
   const [declining, setDeclining] = useState<string | null>(null);
   const [reason, setReason] = useState('');
@@ -31,6 +33,14 @@ export default function RequestsBoard({ rows, newOrderPath, orderPath }: { rows:
     if (!res.ok) { setError(data.error || 'Could not decline the request.'); return; }
     setDeclining(null); setReason('');
     router.refresh();
+  };
+  const createRfq = async (id: string, item: number) => {
+    setBusy(true); setError(null);
+    const res = await fetch(`/api/admin/rfqs/from-request/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ item }) });
+    const data = await res.json().catch(() => ({}));
+    setBusy(false);
+    if (!res.ok) { setError(data.error || 'Could not create the RFQ.'); return; }
+    router.push(`/admin/sourcing/rfqs/${data.rfq.id}`);
   };
 
   const open = rows.filter((r) => r.status === 'open');
@@ -52,6 +62,7 @@ export default function RequestsBoard({ rows, newOrderPath, orderPath }: { rows:
             <span translate="no" className="font-semibold">{it.product_name}</span>: {it.sizes.map((s) => `${s.size} x${s.qty}`).join(', ')} ({it.sizes.reduce((n, s) => n + s.qty, 0)} total)
             {it.branding ? <span className="text-slate-500">. Branding: <span translate="no">{it.branding}</span></span> : null}
             {/* A catalogue quote's spec (2026-11-26): what the customer typed, shown as plain text. */}
+            {rfq && <button onClick={() => createRfq(r.id, i)} disabled={busy} className="ml-2 px-2 py-0.5 rounded-lg border border-slate-200 text-[11px] font-bold text-slate-600 hover:border-rivix hover:text-rivix disabled:opacity-50" data-testid="create-rfq">Create RFQ</button>}
             {it.spec && specLines({ ...it.spec, branding: null }).length > 0 && (
               <span className="block text-xs text-slate-500 whitespace-pre-line pl-3 border-l-2 border-slate-100 mt-1">{specLines({ ...it.spec, branding: null }).join('\n')}</span>
             )}
