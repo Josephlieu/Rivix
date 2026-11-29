@@ -3,7 +3,8 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import { I18nProvider } from "@/i18n/client";
 import { effectiveLocale } from "@/i18n/config";
-import { messagesFor } from "@/i18n/dictionaries";
+import { clientMessagesFor, messagesFor } from "@/i18n/dictionaries";
+import { errorTemplates } from "@/i18n/errors";
 import { selectedLocale } from "@/i18n/server";
 
 const poppins = Poppins({
@@ -51,7 +52,7 @@ export default async function RootLayout({
         `}} />
       </head>
       <body className="min-h-full flex flex-col font-sans antialiased text-slate-900">
-        <I18nProvider selected={selected} locale={locale} messages={messagesFor(locale)}>{children}</I18nProvider>
+        <I18nProvider selected={selected} locale={locale} messages={clientMessagesFor(locale)} templates={locale.startsWith("en") ? undefined : errorTemplates(messagesFor("en-CA"))}>{children}</I18nProvider>
       </body>
 
     </html>

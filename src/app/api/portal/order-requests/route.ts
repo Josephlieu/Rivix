@@ -3,6 +3,8 @@ import { getSessionCustomer } from '@/lib/session-customer';
 import { parseOrderItems, clean } from '@/lib/order-input';
 import { submitOrderRequest } from '@/lib/order-request-submit';
 import type { RequestItem } from '@/lib/order-requests';
+import { getT } from '@/i18n/server';
+import { displaysForIds } from '@/lib/family-display-server';
 
 // The signed-in customer's own requests, newest first, with the order each became.
 export async function GET() {
@@ -14,8 +16,12 @@ export async function GET() {
     .eq('customer_id', me.customer.id)
     .order('created_at', { ascending: false })
     .limit(50);
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  return NextResponse.json({ requests: data || [] });
+  if (error) return NextResponse.json({ error: 'Could not load your requests.' }, { status: 500 });
+  // French labels for the families in quote requests (display only: the stored items stay English).
+  const { locale } = await getT('customer');
+  const famIds = (data ?? []).flatMap((r) => (Array.isArray(r.items) ? r.items : []).map((it: { family_id?: string }) => it?.family_id));
+  const display = locale.startsWith('en') ? undefined : await displaysForIds(me.admin, famIds, locale);
+  return NextResponse.json({ requests: data || [], ...(display ? { display } : {}) });
 }
 
 // A customer sends a reorder (of one of their own past orders) or a quote request. It is NOT an order: it goes to the

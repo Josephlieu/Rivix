@@ -6,6 +6,7 @@ import { supabaseBrowser } from '@/lib/supabase-browser';
 import { IMAGE_BUCKET } from '@/lib/image-files';
 import { MAX_IMAGES, type OptionGroup } from '@/lib/catalog-families';
 import { api, btn, btnGhost, card, input, label, ErrorText } from '../../ui';
+import type { OptionLabels } from '@/lib/family-translations';
 
 type Fam = { id: string; code: string; name: string; category: string; description: string | null; typical_options: OptionGroup[]; typical_sizes: string[]; typical_colours: string[]; sort: number; visible_to_customers: boolean; active: boolean };
 type Data = {
@@ -29,6 +30,9 @@ export default function FamilyAdminPage() {
   const [alt, setAlt] = useState('');
   const [std, setStd] = useState('');
   const [busy, setBusy] = useState(false);
+  // French (2026-11-29): display only, per family. Empty = the English text is shown.
+  const [fr, setFr] = useState<{ name: string; description: string; options: OptionLabels }>({ name: '', description: '', options: {} });
+  const [frMsg, setFrMsg] = useState<string | null>(null);
   const load = useCallback(() => {
     api<Data>(`/api/admin/families/${id}`).then((r) => {
       if (!r.ok) { setError(r.error); return; }
@@ -36,6 +40,9 @@ export default function FamilyAdminPage() {
       setD(r.data);
       setV({ code: f.code, name: f.name, category: f.category, description: f.description ?? '', typical_sizes: f.typical_sizes.join('; '), typical_colours: f.typical_colours.join('; '), sort: String(f.sort) });
       setGroups(f.typical_options.map((g) => ({ label: g.label, choices: g.choices.join('; ') })));
+    });
+    api<{ translation: { name: string | null; description: string | null; option_labels: OptionLabels } | null }>(`/api/admin/families/${id}/translations`).then((r) => {
+      if (r.ok) setFr({ name: r.data.translation?.name ?? '', description: r.data.translation?.description ?? '', options: r.data.translation?.option_labels ?? {} });
     });
   }, [id]);
   useEffect(() => { load(); api<{ standards: Std[] }>('/api/admin/standards').then((r) => r.ok && setStds(r.data.standards)); }, [load]);
@@ -82,6 +89,34 @@ export default function FamilyAdminPage() {
             {groups.length < 12 && <button type="button" className={btnGhost} onClick={() => setGroups([...groups, { label: '', choices: '' }])}>+ Add an option group</button>}
           </div>
           <div><button className={btn} disabled={busy}>Save</button></div>
+        </form>
+      </div>
+
+      <div className={card} data-testid="family-french">
+        <h3 className="font-bold">Français <span className="text-xs font-normal text-slate-400">(what customers see when their portal is in French; anything left empty shows the English text)</span></h3>
+        <p className="text-xs text-slate-500">Display only: carts, requests, samples, orders and RFQs always keep the English values above, so reps, admins and suppliers see English.</p>
+        <form className="grid gap-3 sm:grid-cols-2" onSubmit={async (e) => {
+          e.preventDefault(); setFrMsg(null);
+          // only the current English groups and choices (French for a renamed or removed one is dropped)
+          const option_labels = Object.fromEntries(f.typical_options.map((g) => [g.label, { label: fr.options[g.label]?.label ?? '', choices: Object.fromEntries(g.choices.map((ch) => [ch, fr.options[g.label]?.choices?.[ch] ?? ''])) }]));
+          const r = await act(`/api/admin/families/${id}/translations`, 'PUT', { name: fr.name, description: fr.description, option_labels });
+          if (r.ok) setFrMsg('Saved.');
+        }}>
+          <label className="space-y-1"><span className={label}>Name in French</span><input className={input} maxLength={120} placeholder={f.name} value={fr.name} onChange={(e) => setFr({ ...fr, name: e.target.value })} /></label>
+          <label className="space-y-1 sm:col-span-2"><span className={label}>Description in French</span><textarea rows={3} className={input} maxLength={4000} placeholder={f.description ?? ''} value={fr.description} onChange={(e) => setFr({ ...fr, description: e.target.value })} /></label>
+          {f.typical_options.map((g) => {
+            const o = fr.options[g.label] ?? {};
+            const setO = (next: { label?: string; choices?: Record<string, string> }) => setFr({ ...fr, options: { ...fr.options, [g.label]: { ...o, ...next } } });
+            return (
+              <div key={g.label} className="sm:col-span-2 rounded-xl border border-slate-100 p-3 space-y-2">
+                <label className="flex flex-wrap items-center gap-2"><span className="text-sm font-semibold min-w-[10rem]">{g.label}</span><input className={`${input} max-w-xs`} maxLength={60} placeholder={`${g.label} (French)`} value={o.label ?? ''} onChange={(e) => setO({ label: e.target.value })} /></label>
+                {g.choices.map((ch) => (
+                  <label key={ch} className="flex flex-wrap items-center gap-2 pl-4"><span className="text-xs text-slate-500 min-w-[10rem]">{ch}</span><input className={`${input} max-w-sm`} maxLength={80} placeholder={`${ch} (French)`} value={o.choices?.[ch] ?? ''} onChange={(e) => setO({ choices: { ...(o.choices ?? {}), [ch]: e.target.value } })} /></label>
+                ))}
+              </div>
+            );
+          })}
+          <div className="flex items-center gap-3"><button className={btn} disabled={busy}>Save French</button>{frMsg && <span className="text-xs font-semibold text-emerald-700">{frMsg}</span>}</div>
         </form>
       </div>
 

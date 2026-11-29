@@ -5,6 +5,7 @@ import { FileText, Download, Eye, Trash2, Loader2, CheckCircle2, AlertCircle, X,
 import { DocumentRow, documentExpiry, formatBytes } from '@/lib/documents';
 import PdfPages from '@/components/PdfPages';
 import { formatDate, localDateKey } from '@/lib/format';
+import { useT, useLocale, useErrorText, useLabelOf } from '@/i18n/client';
 
 interface DocumentListProps {
   documents: DocumentRow[];
@@ -21,15 +22,17 @@ interface DocumentListProps {
 
 // "Expired" (red) or "Expires in N days" (amber). Nothing for far-off dates or documents without a date.
 function ExpiryBadge({ expiresOn, today }: { expiresOn?: string | null; today: string | null }) {
+  const t = useT();
   const s = today ? documentExpiry(expiresOn, today) : null;
   if (!s) return null;
+  const label = s.kind === 'expired' ? t('docs.expired') : s.days === 0 ? t('docs.expiresToday') : t('docs.expiresIn', { count: s.days ?? 0 });
   return (
     <span
       className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide shrink-0 ${
         s.kind === 'expired' ? 'bg-red-50 text-red-600 border border-red-100' : 'bg-amber-50 text-amber-700 border border-amber-100'
       }`}
     >
-      {s.label}
+      {label}
     </span>
   );
 }
@@ -56,7 +59,10 @@ export async function openDocument(id: string, download = false, endpoint: (id: 
   return null;
 }
 
-export default function DocumentList({ documents, onDelete, showOrder, empty = 'No documents yet.', onSetExpiry, fileEndpoint = documentFileEndpoint, renderActions }: DocumentListProps) {
+export default function DocumentList({ documents, onDelete, showOrder, empty, onSetExpiry, fileEndpoint = documentFileEndpoint, renderActions }: DocumentListProps) {
+  // Shared with staff pages: their layouts give English, so only the customer side changes language (2026-11-29).
+  const t = useT(), locale = useLocale(), errText = useErrorText(), labelOf = useLabelOf();
+  const typeLabel = (v: string | null | undefined) => (v ? labelOf('docType.', v) : '');
   // Today in the viewer's own time zone, worked out after the page loads (so server and browser render the same HTML).
   const [today, setToday] = useState<string | null>(null);
   useEffect(() => { setToday(localDateKey()); }, []);
@@ -120,9 +126,9 @@ export default function DocumentList({ documents, onDelete, showOrder, empty = '
     try {
       const res = await fetch(fileEndpoint(d.id));
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.url) throw new Error(data.error || 'Could not open the document.');
+      if (!res.ok || !data.url) throw new Error(errText(data.error, t('docs.couldNotOpen')));
       const file = await fetch(data.url);
-      if (!file.ok) throw new Error('Could not load the document. Please try again.');
+      if (!file.ok) throw new Error(t('docs.couldNotLoad'));
       const blob = await file.blob();
       const type = blob.type || d.mime_type || '';
       const isDocx = type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' || /\.docx$/i.test(d.file_name || '');
@@ -130,7 +136,7 @@ export default function DocumentList({ documents, onDelete, showOrder, empty = '
       setViewerError(false);
       setViewer({ doc: d, url: URL.createObjectURL(blob), blob, kind });
     } catch (e: any) {
-      setToast({ text: e.message || 'Could not open the document.', type: 'error' });
+      setToast({ text: e.message || t('docs.couldNotOpen'), type: 'error' });
     }
     setBusy(null);
   };
@@ -142,9 +148,9 @@ export default function DocumentList({ documents, onDelete, showOrder, empty = '
     try {
       const res = await fetch(fileEndpoint(d.id));
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.url) throw new Error(data.error || 'Could not download the document.');
+      if (!res.ok || !data.url) throw new Error(errText(data.error, t('docs.couldNotDownload')));
       const file = await fetch(data.url);
-      if (!file.ok) throw new Error('The download failed. Please try again.');
+      if (!file.ok) throw new Error(t('docs.downloadFailed'));
       const href = URL.createObjectURL(await file.blob());
       const a = document.createElement('a');
       a.href = href;
@@ -153,14 +159,14 @@ export default function DocumentList({ documents, onDelete, showOrder, empty = '
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(href), 10000);
-      setToast({ text: `Downloaded "${d.file_name || d.title}" — check your Downloads folder.`, type: 'success' });
+      setToast({ text: t('docs.downloaded', { name: d.file_name || d.title }), type: 'success' });
     } catch (e: any) {
-      setToast({ text: e.message || 'Could not download the document.', type: 'error' });
+      setToast({ text: e.message || t('docs.couldNotDownload'), type: 'error' });
     }
     setBusy(null);
   };
 
-  if (documents.length === 0) return <p className="text-sm text-slate-400">{empty}</p>;
+  if (documents.length === 0) return <p className="text-sm text-slate-400">{empty ?? t('docs.none')}</p>;
 
   return (
     <div className="space-y-3">
@@ -174,10 +180,10 @@ export default function DocumentList({ documents, onDelete, showOrder, empty = '
               <p translate="no" className="min-w-0 break-words text-sm font-bold text-slate-900" title={d.title}>{d.title}</p>
               <ExpiryBadge expiresOn={d.expires_on} today={today} />
             </div>
-            <p className="text-[11px] text-slate-400 truncate" title={[d.doc_type, showOrder && d.order_id ? showOrder[d.order_id] : '', formatDate(d.created_at)].filter(Boolean).join(' · ')}>
-              {d.doc_type}
+            <p className="text-[11px] text-slate-400 truncate" title={[typeLabel(d.doc_type), showOrder && d.order_id ? showOrder[d.order_id] : '', formatDate(d.created_at, undefined, locale)].filter(Boolean).join(' · ')}>
+              {typeLabel(d.doc_type)}
               {showOrder && d.order_id && showOrder[d.order_id] ? ` · ${showOrder[d.order_id]}` : ''}
-              {' · '}{formatDate(d.created_at)}
+              {' · '}{formatDate(d.created_at, undefined, locale)}
               {d.file_size ? ` · ${formatBytes(d.file_size)}` : ''}
             </p>
             {onSetExpiry && (editing?.id === d.id ? (
@@ -210,7 +216,7 @@ export default function DocumentList({ documents, onDelete, showOrder, empty = '
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rivix text-white text-xs font-bold hover:bg-rivix-dark transition-all disabled:opacity-60 shrink-0"
           >
             {busy === d.id ? <Loader2 className="animate-spin" size={14} /> : <Eye size={14} />}
-            View
+            {t('docs.view')}
           </button>
           <button
             onClick={() => download(d)}
@@ -218,7 +224,7 @@ export default function DocumentList({ documents, onDelete, showOrder, empty = '
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:border-rivix hover:text-rivix transition-all disabled:opacity-60 shrink-0"
           >
             {busy === d.id ? <Loader2 className="animate-spin" size={14} /> : <Download size={14} />}
-            Download
+            {t('docs.download')}
           </button>
           {renderActions?.(d)}
           {onDelete && (
@@ -240,13 +246,13 @@ export default function DocumentList({ documents, onDelete, showOrder, empty = '
             <div className="p-4 border-b border-slate-100 flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <h3 translate="no" className="text-sm font-bold text-slate-900 truncate" title={viewer.doc.title}>{viewer.doc.title}</h3>
-                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest truncate">{viewer.doc.doc_type} · {viewer.doc.file_name}</p>
+                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest truncate">{typeLabel(viewer.doc.doc_type)} · <span translate="no">{viewer.doc.file_name}</span></p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <button onClick={() => download(viewer.doc)} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold hover:border-rivix hover:text-rivix transition-all">
-                  <Download size={14} />Download
+                  <Download size={14} />{t('docs.download')}
                 </button>
-                <button onClick={closeViewer} className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded-xl transition-all" aria-label="Close viewer">
+                <button onClick={closeViewer} className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded-xl transition-all" aria-label={t('docs.closeViewer')}>
                   <X size={20} />
                 </button>
               </div>
@@ -260,8 +266,8 @@ export default function DocumentList({ documents, onDelete, showOrder, empty = '
               {viewer.kind === 'docx' && !viewerError && <div ref={docxRef} className="w-full h-full overflow-auto" />}
               {(viewer.kind === 'other' || (viewerError && (viewer.kind === 'docx' || viewer.kind === 'pdf'))) && (
                 <div className="text-center p-8 space-y-2">
-                  <p className="font-bold text-slate-700">{viewerError ? "This file couldn't be previewed." : "This file type can't be previewed here."}</p>
-                  <p className="text-sm text-slate-500">Use Download to open it on your computer.</p>
+                  <p className="font-bold text-slate-700">{viewerError ? t('docs.cannotPreviewFile') : t('docs.cannotPreviewType')}</p>
+                  <p className="text-sm text-slate-500">{t('docs.useDownload')}</p>
                 </div>
               )}
             </div>

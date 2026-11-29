@@ -2,24 +2,23 @@
 // them without sending anything.
 import { renderEmailHtml } from './email-template';
 import { FIELD_LABELS, type RequestField } from './account-fields';
+import { emailLang } from './email-i18n';
 
 const siteUrl = () => (process.env.NEXT_PUBLIC_SITE_URL || '').replace(/\/$/, '');
 
 // Sent to the OLD login address when a change is requested, and again when it is approved, so the real owner
-// notices if someone else asked for it.
-export function loginEmailChangeEmail(c: { oldEmail: string | null; newEmail: string; company?: string | null; stage: 'requested' | 'approved' }) {
-  const hello = c.company ? `Hello ${c.company},` : 'Hello,';
-  const what =
-    c.stage === 'requested'
-      ? `Your RIVIX login email is changing to ${c.newEmail}. The change was asked for from your portal account and is waiting for RIVIX to approve it.`
-      : `Your RIVIX login email is changing to ${c.newEmail}. RIVIX has approved the change, so from now on you sign in with ${c.newEmail}.`;
-  const warn = "If this wasn't you, contact RIVIX right away.";
-  const subject = c.stage === 'requested' ? `Your RIVIX login email is changing to ${c.newEmail}` : `Your RIVIX login email is now ${c.newEmail}`;
+// notices if someone else asked for it. In the customer's saved language (`locale`; English when not given; 2026-11-29).
+export function loginEmailChangeEmail(c: { oldEmail: string | null; newEmail: string; company?: string | null; stage: 'requested' | 'approved'; locale?: string | null }) {
+  const { t, lang, footer } = emailLang(c.locale);
+  const hello = c.company ? t('email.hello', { name: c.company }) : t('email.helloPlain');
+  const what = c.stage === 'requested' ? t('email.login.leadRequested', { email: c.newEmail }) : t('email.login.leadApproved', { email: c.newEmail });
+  const warn = t('email.login.warn');
+  const subject = c.stage === 'requested' ? t('email.login.subjectRequested', { email: c.newEmail }) : t('email.login.subjectApproved', { email: c.newEmail });
   return {
     to: c.oldEmail,
     subject,
     text: `${hello}\n\n${what}\n\n${warn}\n\nRIVIX`,
-    html: renderEmailHtml({ preheader: what, title: 'Your login email is changing', paragraphs: [hello, what, warn], closing: 'You can reply to this email to reach RIVIX.' }),
+    html: renderEmailHtml({ preheader: what, title: t('email.login.title'), paragraphs: [hello, what, warn], closing: t('email.login.closing'), lang, footer }),
   };
 }
 

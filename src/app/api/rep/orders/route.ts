@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { customerT } from '@/lib/recipient-locale';
+import { formatNumber } from '@/lib/format';
 import { getCurrentRep } from '@/lib/current-rep';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { adminUserIds, customerParties, notifyUsers } from '@/lib/notify';
@@ -94,10 +96,11 @@ export async function POST(req: NextRequest) {
 
   // Confirm to the customer that the order they asked their rep for is now in the portal.
   const parties = await customerParties(admin, customer.id);
+  const ct = await customerT(admin, parties.customerUserId);
   await notifyUsers(admin, [parties.customerUserId], {
     kind: 'order_created',
-    title: `Order ${order.batch_number} was created for you`,
-    body: `${rep.name} entered your order (${totalQty} units). You can follow its progress here.`,
+    title: ct.t('notify.order.created', { batch: order.batch_number }),
+    body: ct.t('notify.order.byRep', { rep: rep.name, qty: ct.locale.startsWith('en') ? String(totalQty) : formatNumber(totalQty, ct.locale) }),
     link: `/portal/orders/${order.batch_number}`,
     order_id: order.id,
   });

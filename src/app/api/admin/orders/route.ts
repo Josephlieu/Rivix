@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { customerT } from '@/lib/recipient-locale';
+import { formatNumber } from '@/lib/format';
 import { getAdminIdentity, requireAdmin } from '@/lib/require-admin';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { clean, parseOrderBody } from '@/lib/order-input';
@@ -155,10 +157,11 @@ export async function POST(req: NextRequest) {
 
   // Tell the customer, and the customer's rep (if there is one) so they are not surprised by an order they did not enter.
   const parties = await customerParties(admin, customer.id);
+  const ct = await customerT(admin, parties.customerUserId);
   await notifyUsers(admin, [parties.customerUserId], {
     kind: 'order_created',
-    title: `Order ${order.batch_number} was created for you`,
-    body: `RIVIX entered your order (${totalQty} units). You can follow its progress here.`,
+    title: ct.t('notify.order.created', { batch: order.batch_number }),
+    body: ct.t('notify.order.byRivix', { qty: ct.locale.startsWith('en') ? String(totalQty) : formatNumber(totalQty, ct.locale) }),
     link: `/portal/orders/${order.batch_number}`,
     order_id: order.id,
   });

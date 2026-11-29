@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { customerT } from '@/lib/recipient-locale';
 import { requireAdmin, getAdminIdentity } from '@/lib/require-admin';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { generateTempPassword } from '@/lib/temp-password';
@@ -96,10 +97,11 @@ export async function POST(req: NextRequest) {
   }
 
   invalidateDashboard(); // the client count changed
+  const ct = await customerT(admin, created.user.id); // a new login has no saved language yet: CA·EN
   await notifyUsers(admin, [created.user.id], {
     kind: 'welcome',
-    title: 'Welcome to your RIVIX portal',
-    body: 'Track your orders, see their progress and download your documents here.',
+    title: ct.t('notify.welcome.title'),
+    body: ct.t('notify.welcome.body'),
     link: '/portal/orders',
   });
 

@@ -69,6 +69,7 @@ export const AUDIT_ACTIONS = {
   'family.edit': 'Product family edited',
   'family.publish': 'Product family published to customers',
   'family.unpublish': 'Product family hidden from customers',
+  'family.translate': 'Product family French text edited',
   'family_image.upload': 'Product family image added',
   'family_image.edit': 'Product family image edited',
   'family_image.delete': 'Product family image removed',

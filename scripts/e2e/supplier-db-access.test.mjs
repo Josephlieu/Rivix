@@ -1,6 +1,6 @@
 // A supplier login straight against the database (2026-11-29, approved). Live on the TEST project; proves that a real
 // supplier session, used from a browser-side client (the publishable key plus the supplier's own access token, exactly
-// what a browser could do), reads NOTHING: no row of any of the 61 public tables (including the supplier's own Supplier
+// what a browser could do), reads NOTHING: no row of any of the 62 public tables (including the supplier's own Supplier
 // Hub rows, which exist for this test: login link, NDA acceptance, invitation, RFQ, bid, revision), no bucket, no file
 // listing, no download and no signed link in any of the buckets (each holds a ZZ file for this test), and the two
 // helper functions a signed-in user may call answer "no". Phase 1 deliberately gives suppliers nothing in the database:
@@ -41,7 +41,8 @@ try {
   // table is covered without editing this test.
   const spec = await (await fetch(`${U}/rest/v1/`, { headers: { apikey: env.SUPABASE_SECRET_KEY, Accept: 'application/openapi+json' } })).json();
   const tables = Object.keys(spec.definitions ?? {}).sort();
-  ok('tables: the list read from the database has the 61 public tables', tables.length === 61, `${tables.length}`);
+  // 2026-11-29 (approved): 61 -> 62 tables (family_translations, A2).
+  ok('tables: the list read from the database has the 62 public tables', tables.length === 62, `${tables.length}`);
   const withRows = [], readable = [], counted = [], reached = new Set();
   for (const tb of tables) {
     const all = await a.from(tb).select('*', { count: 'exact', head: true });

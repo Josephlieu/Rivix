@@ -285,6 +285,2496 @@
       "status": "needs_review",
       "by": "AI draft (Claude)",
       "date": "2026-11-27"
+    },
+    "docs.expired": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docs.expiresToday": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docs.expiresIn": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docs.none": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docs.couldNotOpen": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docs.couldNotLoad": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docs.couldNotDownload": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docs.downloadFailed": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docs.downloaded": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docs.view": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docs.download": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docs.closeViewer": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docs.cannotPreviewFile": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docs.cannotPreviewType": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docs.useDownload": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docType.Certificate of Origin": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docType.Quality Inspection Report": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docType.Certificate of Compliance": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docType.CSA Certificate": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docType.Fabric Detail Sheet": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docType.Test Report": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docType.Other": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.docreq.withRep": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.docreq.withRivix": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.docreq.done": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.docreq.closed": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.docreq.couldNotSend": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.docreq.sentRep": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.docreq.sentRivix": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.docreq.yourRequests": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.docreq.afterShipping": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.docreq.request": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.docreq.which": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.common.cancel": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.docreq.note": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.docreq.send": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.docreq.repNotified": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.home.badge": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.home.welcome": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.home.upToDate": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.home.noOrders": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.home.viewAllOrders": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.home.totalOrders": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.home.documents": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.home.recentOrders": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.home.viewHistory": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.common.orderNo": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.common.product": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.common.quantity": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.common.noOrdersYet": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.common.units": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.common.details": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.common.loading": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.common.somethingWrong": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.overview": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.myOrders": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.browse": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.quoteCart": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.saved": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.requests": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.productSpecs": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.catalogs": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.documents": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.account": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.compliancePortal": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.expand": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.collapse": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.signOut": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.openMenu": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.closeMenu": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.viewProfile": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.clientPortal": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.clientPortalHighlight": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.yourAccount": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.yourRep": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.repNotAssigned": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.repHandledDirectly": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "nav.contactSupport": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.notFound": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.back": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.loading": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.reorder": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.orderDate": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.delivery": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.origin": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.products": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.branding": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.shipping": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.carrier": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.trackingNumber": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.progress": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.noUpdates": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.update": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.techSpecs": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.primaryFabric": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.safetyStandardTitle": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.noSpec": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.documents": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.noDocuments": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "orderStatus.received": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "orderStatus.sampling": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "orderStatus.production": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "orderStatus.qc": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "orderStatus.shipped": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "orderStatus.delivered": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "orderStatus.cancelled": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.label": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.sizing": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.fabric": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.order.safetyStandard": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.orders.title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.orders.subtitle": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.orders.search": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.orders.filter": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.orders.allStatuses": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.orders.orderDate": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.orders.poNumber": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.orders.stage": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.orders.noMatch": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.orders.tracking": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.orders.details": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.priceOnQuote": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.browse.title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.browse.intro": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.browse.search": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.browse.category": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.browse.allCategories": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.browse.couldNotLoad": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.browse.nothing": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.noImage": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "categories.workwear": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "categories.hivis": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "categories.fr-arc": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "categories.outerwear": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "categories.protective": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "categories.corporate": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "categories.gloves": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "categories.footwear": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "categories.ppe": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "certification.availableCertified": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "certification.note": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "certification.askRep": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.couldNotLoad": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.back": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.allProducts": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.image": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.typicalOptions": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.sizes": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.colours": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.yourSpec": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.noPreference": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.otherDescribe": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.yourOwn": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.colour": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.colourPlaceholder": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.standardNeeded": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.standardNone": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.branding": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.brandingPlaceholder": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.details": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.detailsPlaceholder": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.howMany": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.size": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.howManyShort": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.addSize": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.total": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.added": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.addToQuote": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.saved": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.save": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.requestSample": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.goToCart": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.samplesUseSpec": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.samplesCount": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.note": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.sampleSent": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.family.sendSample": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.minimum": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.smallRun": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.oneSize": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.quote.couldNotLoad": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.quote.title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.quote.subtitle": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.quote.empty": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.quote.unavailable": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.quote.remove": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.quote.total": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.quote.saveQty": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.quote.noteForRep": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.quote.submit": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.requests.title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.requests.subtitle": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.requests.couldNotLoad": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.requests.requestQuote": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.requests.sent": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.requests.limit": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.requests.none": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.requests.noneHint": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.requests.reorder": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.requests.reorderOf": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.requests.quote": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.requests.sentOn": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.requests.yourNote": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.requests.waiting": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.requests.turnedInto": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.requests.removed": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.requests.declined": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.requests.declinedOn": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.samples.title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.samples.yourTitle": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.samples.couldNotLoad": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.samples.none": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.samples.count": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.samples.note": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.samples.waiting": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.samples.sent": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.samples.sentOn": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.samples.declined": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.saved.title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.saved.subtitle": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.saved.couldNotLoad": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.saved.empty": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.saved.couldNotRemove": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.saved.remove": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.spec.other": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.spec.colour": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.spec.standard": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.spec.branding": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "catalog.spec.details": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docType.Catalog": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.catalogs.title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.catalogs.intro": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.catalogs.couldNotLoad": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.catalogs.none": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.catalogs.noneHint": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notifications.title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notifications.subtitle": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notifications.markAll": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notifications.all": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notifications.unread": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notifications.noneUnread": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notifications.none": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notifications.markRead": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notifications.loadMore": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notifications.viewAll": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "time.justNow": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "time.minAgo": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "time.hrAgo": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "time.daysAgo": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.reqform.productNeedsQty": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.reqform.couldNotSend": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.reqform.reorder": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.reqform.reorderHint": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.reqform.quoteHint": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.reqform.notAnOrder": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.reqform.product": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.reqform.removeProduct": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.reqform.productLabel": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.reqform.productPlaceholder": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.reqform.sizes": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.reqform.branding": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.reqform.brandingPlaceholder": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.reqform.addProduct": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.reqform.note": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.reqform.notePlaceholder": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.reqform.send": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "sizes.quantityFor": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "sizes.custom": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "sizes.customPlaceholder": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "sizes.customName": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "sizes.qty": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "sizes.customQty": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "sizes.removeCustom": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "sizes.addCustom": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "sizes.total": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.specs.couldNotOpen": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.specs.title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.specs.subtitle": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.specs.none": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.specs.noneHint": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.specs.download": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.specs.fabric": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.specs.standard": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.specs.notes": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.docs.title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.docs.subtitle": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.docs.search": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.docs.none": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.docs.noneHint": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "portal.docs.noMatch": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.field.contact_name": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.field.contact_phone": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.field.company_name": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.field.login_email": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.field.billing_address": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.field.shipping_address": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.couldNotLoad": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.couldNotSave": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.saved": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.couldNotSend": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.requestSent": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.passwordTooShort": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.passwordWrong": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.somethingWrong": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.subtitle": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.profile": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.contactPlaceholder": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.save": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.customerCode": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.requestChange": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.pending": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.empty": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.approved": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.rejected": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.addressPlaceholder": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.emailChangeHint": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.sendToRivix": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.changedByRivix": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.changePassword": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.currentPassword": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.newPassword": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.atLeast8": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.passwordUpdated": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "account.updatePassword": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "common.backToHome": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "common.lastUpdated": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "privacy.title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "privacy.s1Title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "privacy.s1Body": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "privacy.locationTitle": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "privacy.locationBody": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "privacy.s2Title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "privacy.s2Body": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "privacy.s3Title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "privacy.s3Body": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "privacy.s4Title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "privacy.s4Body": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "privacy.s5Title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "privacy.s5Body": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "terms.title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "terms.s1Title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "terms.s1Body": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "terms.s2Title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "terms.s2Body": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "terms.s3Title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "terms.s3Body": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "terms.s4Title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "terms.s4Body": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "terms.s5Title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "terms.s5Body": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "docs.loadingPage": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.footer1": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.footer2": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.hello": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.helloPlain": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.order.subjectStage": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.order.subjectShipping": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.order.leadStage": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.order.leadShipping": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.order.carrier": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.order.tracking": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.order.noteFrom": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.order.shippingDetails": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.order.seeInPortal": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.order.canSee": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.order.titleStage": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.order.titleShipping": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.order.cardName": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.order.view": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.questions": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.login.leadRequested": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.login.leadApproved": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.login.warn": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.login.subjectRequested": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.login.subjectApproved": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.login.title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.login.closing": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.rep.subjectNew": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.rep.subjectNone": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.rep.changedNewContact": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.rep.lookAfter": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.rep.detailsInPortal": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.rep.noneText": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.rep.email": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.rep.phone": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.rep.preheaderNew": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.rep.title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.rep.paragraphNew": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.rep.cardHeading": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.rep.openPortal": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.rep.closingNew": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.rep.preheaderNone": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.rep.paragraphNone": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "email.rep.closingNone": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notify.welcome.title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notify.welcome.body": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notify.aProduct": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notify.sample.sent": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notify.sample.declined": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notify.order.created": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notify.order.byRivix": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notify.order.byRep": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notify.order.stage": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notify.order.note": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notify.order.document": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notify.account.approved": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notify.account.rejected": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notify.request.reorderDeclined": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notify.request.quoteDeclined": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notify.docreq.handled": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notify.docreq.handledBody": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notify.docreq.closed": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notify.docreq.closedBody": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notify.rep.now": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notify.rep.changed": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "notify.rep.body": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.sizeBadChars": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.sizeNoName": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.addProduct": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.maxSizes": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.badRequest": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.chooseKind": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.chooseStandard": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.companyTooLong": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.companyEmpty": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.contactTooLong": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.couldNotAdd": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.couldNotLink": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.couldNotFileLink": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.couldNotLoadRequests": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.couldNotOpenImage": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.couldNotOpenCart": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.couldNotSaveIt": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.couldNotSaveLanguage": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.couldNotSaveLine": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.couldNotSaveNote": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.couldNotSendSample": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.couldNotSendRequest": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.couldNotSubmitCart": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.validEmail": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.howMany": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.imageNotFound": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.lineNotFound": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.loginEmailEmpty": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.noFile": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.notAuthenticated": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.notFound": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.notSaved": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.nothingChanged": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.nothingToUpdate": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.onlyCustomersSend": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.onlyCustomers": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.orderNotFound": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.phoneTooLong": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.phoneChars": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.productNotFound": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.noteBadChars": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.noteText": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.orderCancelled": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.productGone": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.unknownLanguage": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.alreadyAskedThis": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.docsAfterShipping": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.docAlreadyAsked": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.cartSubmitting": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.notAnOption": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.fieldTooLong500": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.fieldText": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.lineMinimum": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.labelBadChars": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.labelTooLong": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.labelText": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.labelAtMost": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.chooseListed": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.describeOwn": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.maxProducts": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.goneOne": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.goneMany": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.productSizeNoName": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.productNoName": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.productNoQty": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.productFabricLong": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.productStandardLong": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.productSizeTwice": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.productSizeQty": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.samplesQty": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.sizeTwice": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.sizeQty": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.noteTooLong": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.cannotChange": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.cannotRequest": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.alreadyAskedFields": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.openSamples": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.openRequests": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.emailWarning": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.samePassword": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
+    },
+    "errors.weakPassword": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-29"
     }
   }
 }

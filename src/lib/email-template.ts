@@ -28,6 +28,8 @@ export type EmailLayout = {
   card?: { heading: string; name: string; lines: { label: string; value: string; href?: string }[] }; // a contact box
   button?: { label: string; url: string };
   closing?: string;                           // small text under the button
+  lang?: string;                              // the email's language (2026-11-29); English when not given
+  footer?: [string, string];                  // the two footer lines in that language; the English ones when not given
 };
 
 export function renderEmailHtml(o: EmailLayout): string {
@@ -48,7 +50,7 @@ export function renderEmailHtml(o: EmailLayout): string {
         <td style="background:${RED};border-radius:8px;"><a href="${esc(o.button.url)}" style="display:inline-block;padding:13px 26px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;">${esc(o.button.label)}</a></td></tr></table>`
     : '';
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(o.title)}</title></head>
+<html lang="${esc(o.lang || 'en')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(o.title)}</title></head>
 <body style="margin:0;padding:0;background:#f2f2f2;">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#f2f2f2;">${esc(o.preheader || '')}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f2f2;"><tr><td align="center" style="padding:28px 12px;">
@@ -56,7 +58,7 @@ export function renderEmailHtml(o: EmailLayout): string {
     <tr><td style="padding:26px 32px 8px;"><img src="cid:${LOGO_CID}" alt="RIVIX" width="130" style="display:block;border:0;width:130px;height:auto;font-size:22px;font-weight:800;color:${RED};"></td></tr>
     <tr><td style="padding:14px 32px 6px;"><h1 style="margin:0;font-size:22px;line-height:30px;color:#111827;">${esc(o.title)}</h1></td></tr>
     <tr><td style="padding:12px 32px 4px;">${o.paragraphs.map(p).join('')}${(o.customerText ?? []).map((t) => `<p style="margin:0 0 16px;font-size:15px;line-height:24px;color:#374151;">${plainNl(t)}</p>`).join('')}${card}${button}${o.closing ? `<p style="margin:0 0 8px;font-size:13px;line-height:20px;color:#6b7280;">${nl(o.closing)}</p>` : ''}</td></tr>
-    <tr><td style="padding:18px 32px 26px;border-top:1px solid #eeeeee;"><p style="margin:0;font-size:12px;line-height:18px;color:#9ca3af;">RIVIX &middot; Canadian apparel manufacturing<br>Uniform, workwear and PPE programs &middot; one point of contact for every order</p></td></tr>
+    <tr><td style="padding:18px 32px 26px;border-top:1px solid #eeeeee;"><p style="margin:0;font-size:12px;line-height:18px;color:#9ca3af;">${o.footer ? `${esc(o.footer[0])}<br>${esc(o.footer[1])}` : 'RIVIX &middot; Canadian apparel manufacturing<br>Uniform, workwear and PPE programs &middot; one point of contact for every order'}</p></td></tr>
   </table>
 </td></tr></table></body></html>`;
 }

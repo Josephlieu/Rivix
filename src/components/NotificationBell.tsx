@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Bell, Check } from 'lucide-react';
 import { notificationIcon, timeAgo, notificationsPath } from '@/lib/notification-ui';
 import { supabaseBrowser } from '@/lib/supabase-browser';
+import { useT, useLocale } from '@/i18n/client';
 
 interface NotificationBellProps {
   mode: 'admin' | 'client' | 'rep';
@@ -25,6 +26,7 @@ interface Notif {
 // ever returns this person's own rows. Refreshes every 45 seconds and when opened.
 export default function NotificationBell({ mode }: NotificationBellProps) {
   const router = useRouter();
+  const t = useT(), locale = useLocale(); // staff layouts give English
   const [isOpen, setIsOpen] = useState(false);
   const [items, setItems] = useState<Notif[]>([]);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -74,7 +76,7 @@ export default function NotificationBell({ mode }: NotificationBellProps) {
     <div className="relative font-sans">
       <button
         onClick={() => { setIsOpen((v) => !v); if (!isOpen) load(); }}
-        aria-label="Notifications"
+        aria-label={t('notifications.title')}
         className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-500 hover:text-rivix hover:bg-white hover:shadow-sm transition-all relative"
       >
         <Bell size={18} />
@@ -90,10 +92,10 @@ export default function NotificationBell({ mode }: NotificationBellProps) {
           <div className="fixed inset-0 z-[40]" onClick={() => setIsOpen(false)} />
           <div className="absolute right-0 mt-2.5 w-80 lg:w-96 bg-white border border-slate-200 rounded-2xl shadow-xl z-[50] py-3 text-left animate-in fade-in slide-in-from-top-2 duration-150">
             <div className="px-4 pb-2.5 mb-2 border-b border-slate-100 flex items-center justify-between">
-              <h3 className="text-xs font-black text-slate-800 uppercase tracking-widest">Notifications</h3>
+              <h3 className="text-xs font-black text-slate-800 uppercase tracking-widest">{t('notifications.title')}</h3>
               {unread > 0 && (
                 <button onClick={markAll} className="text-[9px] font-black text-rivix uppercase tracking-widest hover:text-rivix-dark transition-colors">
-                  Mark all read
+                  {t('notifications.markAll')}
                 </button>
               )}
             </div>
@@ -101,7 +103,7 @@ export default function NotificationBell({ mode }: NotificationBellProps) {
             {items.length === 0 ? (
               <div className="px-4 py-8 text-center">
                 <Bell size={20} className="mx-auto text-slate-300 mb-2" />
-                <p className="text-xs font-semibold text-slate-400">No notifications yet</p>
+                <p className="text-xs font-semibold text-slate-400">{t('notifications.none')}</p>
               </div>
             ) : (
               <div className="divide-y divide-slate-100 max-h-96 overflow-y-auto">
@@ -114,16 +116,16 @@ export default function NotificationBell({ mode }: NotificationBellProps) {
                           <Icon size={14} />
                         </div>
                         <div className="space-y-0.5 min-w-0">
-                          <h4 className={`text-xs leading-tight ${n.read_at ? 'font-semibold text-slate-600' : 'font-bold text-slate-900'}`}>{n.title}</h4>
-                          {n.body && <p className="text-[10px] text-slate-500 leading-normal line-clamp-2">{n.body}</p>}
-                          <span className="text-[9px] font-bold text-slate-400 block pt-0.5">{timeAgo(n.created_at)}</span>
+                          <h4 className={`text-xs leading-tight ${n.read_at ? 'font-semibold text-slate-600' : 'font-bold text-slate-900'}`} data-stored-text>{n.title}</h4>
+                          {n.body && <p data-stored-text className="text-[10px] text-slate-500 leading-normal line-clamp-2">{n.body}</p>}
+                          <span className="text-[9px] font-bold text-slate-400 block pt-0.5">{timeAgo(n.created_at, t, locale)}</span>
                         </div>
                       </button>
                       {!n.read_at && (
                         <button
                           onClick={(e) => markOne(e, n)}
-                          title="Mark as read"
-                          aria-label="Mark as read"
+                          title={t('notifications.markRead')}
+                          aria-label={t('notifications.markRead')}
                           className="px-3 flex items-center text-slate-300 hover:text-emerald-600 hover:bg-emerald-50/60 transition-colors"
                         >
                           <span className="w-6 h-6 rounded-full border border-current flex items-center justify-center"><Check size={12} /></span>
@@ -137,7 +139,7 @@ export default function NotificationBell({ mode }: NotificationBellProps) {
 
             <div className="px-4 pt-2.5 mt-2 border-t border-slate-100 text-center">
               <Link href={notificationsPath(mode)} onClick={() => setIsOpen(false)} className="text-[10px] font-black text-rivix uppercase tracking-widest hover:text-rivix-dark transition-colors">
-                View all notifications
+                {t('notifications.viewAll')}
               </Link>
             </div>
           </div>

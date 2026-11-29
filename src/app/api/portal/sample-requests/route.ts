@@ -2,11 +2,16 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getSessionCustomer } from '@/lib/session-customer';
 import { readJson } from '@/lib/catalog-route';
 import { createSample, listSamples } from '@/lib/sample-requests';
+import { getT } from '@/i18n/server';
+import { displaysForIds } from '@/lib/family-display-server';
 
 // The signed-in customer's own sample requests (2026-11-26). GET: newest first. POST { family_id, spec, quantity, note }.
 export async function GET() {
   const me = await getSessionCustomer(); if ('denied' in me) return me.denied;
-  return NextResponse.json({ samples: await listSamples(me.admin, { customerId: me.customer.id }) });
+  const samples = await listSamples(me.admin, { customerId: me.customer.id });
+  const { locale } = await getT('customer');
+  const display = locale.startsWith('en') ? undefined : await displaysForIds(me.admin, samples.map((s) => s.familyId), locale);
+  return NextResponse.json({ samples, ...(display ? { display } : {}) });
 }
 export async function POST(req: NextRequest) {
   const me = await getSessionCustomer(); if ('denied' in me) return me.denied;

@@ -6,10 +6,12 @@ import DocumentList from '@/components/DocumentList';
 import { supabaseBrowser } from '@/lib/supabase-browser';
 import { DOCUMENT_COLUMNS, type DocumentRow } from '@/lib/documents';
 import { formatMonthYear } from '@/lib/format';
+import { useT, useLocale } from '@/i18n/client';
 
 // Every document RIVIX has uploaded for this customer, newest month first.
 // Row security means the query below only ever returns the signed-in customer's own files.
 export default function CertificatesPage() {
+  const t = useT(), locale = useLocale();
   const [docs, setDocs] = useState<DocumentRow[]>([]);
   const [orderNumbers, setOrderNumbers] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
@@ -39,25 +41,25 @@ export default function CertificatesPage() {
   const groups = useMemo(() => {
     const m = new Map<string, DocumentRow[]>();
     filtered.forEach((d) => {
-      const key = formatMonthYear(d.created_at);
+      const key = formatMonthYear(d.created_at, undefined, locale);
       m.set(key, [...(m.get(key) || []), d]);
     });
     return Array.from(m.entries());
-  }, [filtered]);
+  }, [filtered, locale]);
 
   return (
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Documents</h1>
-          <p className="text-slate-500">Certificates and files RIVIX has uploaded for your orders.</p>
+          <h1 className="text-2xl font-bold text-slate-900">{t('portal.docs.title')}</h1>
+          <p className="text-slate-500">{t('portal.docs.subtitle')}</p>
         </div>
         {docs.length > 0 && (
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
             <input
               type="text"
-              placeholder="Search documents..."
+              placeholder={t('portal.docs.search')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-rivix/20 focus:border-rivix outline-none transition-all w-full sm:w-64"
@@ -71,14 +73,14 @@ export default function CertificatesPage() {
           <div className="mx-auto w-14 h-14 rounded-full bg-slate-50 flex items-center justify-center text-slate-300">
             <ShieldCheck size={28} />
           </div>
-          <p className="font-bold text-slate-900">No documents yet</p>
+          <p className="font-bold text-slate-900">{t('portal.docs.none')}</p>
           <p className="text-sm text-slate-500">
-            When RIVIX uploads a certificate or document for one of your orders, it will appear here. If you need one, ask your sales rep.
+            {t('portal.docs.noneHint')}
           </p>
         </div>
       )}
 
-      {docs.length > 0 && filtered.length === 0 && <p className="text-sm text-slate-400">No documents match your search.</p>}
+      {docs.length > 0 && filtered.length === 0 && <p className="text-sm text-slate-400">{t('portal.docs.noMatch')}</p>}
 
       {groups.map(([month, list]) => (
         <section key={month} className="space-y-3 max-w-3xl">

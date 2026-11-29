@@ -25,7 +25,8 @@ export async function submitOrderRequest(admin: SupabaseClient, c: CurrentCustom
   if (error) {
     // The database trigger enforces the same limit when two requests arrive at once.
     if (/open_request_limit/.test(error.message)) return { ok: false, status: 409, error: OPEN_LIMIT_MESSAGE };
-    return { ok: false, status: 500, error: error.message };
+    console.error('order request insert failed:', error.message); // the database text stays in the log, not on the page
+    return { ok: false, status: 500, error: 'Could not send the request.' };
   }
 
   // Who handles it: the customer's active rep, otherwise every admin.

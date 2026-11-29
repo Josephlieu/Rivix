@@ -1,12 +1,11 @@
 // The two emails sent when a customer's rep changes: a branded HTML version plus a plain-text fallback.
 // Pure builders (they import only the template), so they can be checked without sending anything.
 import { renderEmailHtml } from './email-template';
+import { emailLang } from './email-i18n';
 
 type RepInfo = { name: string; title?: string | null; email?: string | null; phone?: string | null };
 
 const siteUrl = () => (process.env.NEXT_PUBLIC_SITE_URL || '').replace(/\/$/, '');
-const contactLines = (r: RepInfo) =>
-  [r.name + (r.title ? `, ${r.title}` : ''), r.email ? `Email: ${r.email}` : '', r.phone ? `Phone: ${r.phone}` : ''].filter(Boolean).join('\n');
 
 // The two emails sent when a customer's rep changes: one to the customer, one to the NEW rep (if there is one).
 // Pure text builders, so they can be checked without sending anything.
@@ -16,38 +15,46 @@ export function repChangeEmails(c: {
   customerPhone?: string | null;
   newRep: RepInfo | null;
   oldRep?: RepInfo | null; // the rep who just lost the customer (gets a short "no longer assigned" email)
+  customerLocale?: string | null; // the customer's saved language (their email only)
 }) {
   const base = siteUrl();
+  // The customer's email is in their saved language (2026-11-29); the two rep emails stay English (staff).
+  const { t, lang, footer } = emailLang(c.customerLocale);
+  const cl = (r: RepInfo) => [r.name + (r.title ? `, ${r.title}` : ''), r.email ? `${t('email.rep.email')}: ${r.email}` : '', r.phone ? `${t('email.rep.phone')}: ${r.phone}` : ''].filter(Boolean).join('\n');
+  const where = base ? `: ${base}/portal` : '.';
+  const hello = t('email.hello', { name: c.company });
   const customerText = c.newRep
-    ? `Hello ${c.company},\n\nYour RIVIX sales representative has changed. Your new contact is:\n\n${contactLines(c.newRep)}\n\nThey will look after your orders from now on. Their details are also shown in your portal${base ? `: ${base}/portal` : '.'}\n\nRIVIX`
-    : `Hello ${c.company},\n\nYour RIVIX sales representative has changed, and you do not have a dedicated representative at the moment. RIVIX will look after your orders directly. Just reply to this email or sign in to your portal${base ? `: ${base}/portal` : '.'}\n\nRIVIX`;
+    ? `${hello}\n\n${t('email.rep.changedNewContact')}\n\n${cl(c.newRep)}\n\n${t('email.rep.lookAfter')} ${t('email.rep.detailsInPortal')}${where}\n\nRIVIX`
+    : `${hello}\n\n${t('email.rep.noneText')}${where}\n\nRIVIX`;
   const customer = {
     to: c.customerEmail ?? null,
-    subject: c.newRep ? `Your RIVIX sales rep is now ${c.newRep.name}` : 'Your RIVIX sales rep has changed',
+    subject: c.newRep ? t('email.rep.subjectNew', { name: c.newRep.name }) : t('email.rep.subjectNone'),
     text: customerText,
     html: renderEmailHtml(
       c.newRep
         ? {
-            preheader: `${c.newRep.name} will look after your orders from now on.`,
-            title: 'Your sales representative has changed',
-            paragraphs: [`Hello ${c.company},`, 'Your RIVIX sales representative has changed. Here is your new contact. They will look after your orders from now on.'],
+            preheader: t('email.rep.preheaderNew', { name: c.newRep.name }),
+            title: t('email.rep.title'),
+            paragraphs: [hello, t('email.rep.paragraphNew')],
             card: {
-              heading: 'Your new sales rep',
+              heading: t('email.rep.cardHeading'),
               name: c.newRep.name + (c.newRep.title ? `, ${c.newRep.title}` : ''),
               lines: [
-                { label: 'Email', value: c.newRep.email || '', href: c.newRep.email ? `mailto:${c.newRep.email}` : undefined },
-                { label: 'Phone', value: c.newRep.phone || '', href: c.newRep.phone ? `tel:${c.newRep.phone.replace(/[^\d+]/g, '')}` : undefined },
+                { label: t('email.rep.email'), value: c.newRep.email || '', href: c.newRep.email ? `mailto:${c.newRep.email}` : undefined },
+                { label: t('email.rep.phone'), value: c.newRep.phone || '', href: c.newRep.phone ? `tel:${c.newRep.phone.replace(/[^\d+]/g, '')}` : undefined },
               ],
             },
-            button: base ? { label: 'Open your portal', url: `${base}/portal` } : undefined,
-            closing: 'Their details are also shown in your portal. If you have any questions, just reply to this email.',
+            button: base ? { label: t('email.rep.openPortal'), url: `${base}/portal` } : undefined,
+            closing: t('email.rep.closingNew'),
+            lang, footer,
           }
         : {
-            preheader: 'RIVIX will look after your orders directly.',
-            title: 'Your sales representative has changed',
-            paragraphs: [`Hello ${c.company},`, 'Your RIVIX sales representative has changed, and you do not have a dedicated representative at the moment. RIVIX will look after your orders directly.'],
-            button: base ? { label: 'Open your portal', url: `${base}/portal` } : undefined,
-            closing: 'Just reply to this email if you need anything.',
+            preheader: t('email.rep.preheaderNone'),
+            title: t('email.rep.title'),
+            paragraphs: [hello, t('email.rep.paragraphNone')],
+            button: base ? { label: t('email.rep.openPortal'), url: `${base}/portal` } : undefined,
+            closing: t('email.rep.closingNone'),
+            lang, footer,
           }
     ),
   };

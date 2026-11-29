@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { customerT } from '@/lib/recipient-locale';
+import type { MessageKey } from '@/i18n/translate';
 import { getAdminIdentity } from '@/lib/require-admin';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { logForOrder } from '@/lib/rep-activity';
@@ -84,10 +86,12 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     .select('id');
 
   const parties = await customerParties(admin, order.customer_id);
+  const ct = await customerT(admin, parties.customerUserId);
+  const typeShown = ((k) => (ct.t(k) === k ? docType : ct.t(k)))(`docType.${docType}` as MessageKey); // stored in English
   await notifyUsers(admin, [parties.customerUserId], {
     kind: 'document_added',
-    title: `New document for ${order.batch_number}`,
-    body: `${docType}: ${title}`,
+    title: ct.t('notify.order.document', { batch: order.batch_number }),
+    body: `${typeShown}: ${title}`,
     link: `/portal/orders/${order.batch_number}`,
     order_id: order.id,
   });

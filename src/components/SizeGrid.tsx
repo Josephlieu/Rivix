@@ -1,6 +1,8 @@
 'use client';
 
 import { Plus, X } from 'lucide-react';
+import { useT, useLocale } from '@/i18n/client';
+import { formatNumber } from '@/lib/format';
 import { STANDARD_SIZES } from '@/lib/sizes';
 
 export interface SizeGridValue {
@@ -38,6 +40,7 @@ const box =
 
 export default function SizeGrid({ value, onChange }: { value: SizeGridValue; onChange: (v: SizeGridValue) => void }) {
   const total = gridTotal(value);
+  const t = useT(), locale = useLocale(); // shared with staff forms (English there)
 
   const setStd = (size: string, q: string) => {
     const digits = q.replace(/\D/g, '').slice(0, 7);
@@ -57,7 +60,7 @@ export default function SizeGrid({ value, onChange }: { value: SizeGridValue; on
             <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest text-center">{s}</p>
             <input
               inputMode="numeric"
-              aria-label={`Quantity for size ${s}`}
+              aria-label={t('sizes.quantityFor', { size: s })}
               className={box}
               value={value.standard[s] || ''}
               onChange={(e) => setStd(s, e.target.value)}
@@ -70,21 +73,21 @@ export default function SizeGrid({ value, onChange }: { value: SizeGridValue; on
       {value.custom.map((c, i) => (
         <div key={i} className="flex items-end gap-2">
           <div className="flex-1 space-y-1">
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Custom size</p>
+            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('sizes.custom')}</p>
             <input
               className={`${box} !text-left px-4`}
               value={c.label}
               maxLength={30}
               onChange={(e) => setCustom(i, { label: e.target.value })}
-              placeholder="e.g. 34, One size"
-              aria-label="Custom size name"
+              placeholder={t('sizes.customPlaceholder')}
+              aria-label={t('sizes.customName')}
             />
           </div>
           <div className="w-28 space-y-1">
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest text-center">Qty</p>
-            <input inputMode="numeric" className={box} value={c.qty} onChange={(e) => setCustom(i, { qty: e.target.value })} placeholder="0" aria-label="Custom size quantity" />
+            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest text-center">{t('sizes.qty')}</p>
+            <input inputMode="numeric" className={box} value={c.qty} onChange={(e) => setCustom(i, { qty: e.target.value })} placeholder="0" aria-label={t('sizes.customQty')} />
           </div>
-          <button type="button" onClick={() => onChange({ ...value, custom: value.custom.filter((_, idx) => idx !== i) })} className="p-2.5 text-slate-400 hover:text-red-500" aria-label="Remove custom size">
+          <button type="button" onClick={() => onChange({ ...value, custom: value.custom.filter((_, idx) => idx !== i) })} className="p-2.5 text-slate-400 hover:text-red-500" aria-label={t('sizes.removeCustom')}>
             <X size={16} />
           </button>
         </div>
@@ -92,10 +95,10 @@ export default function SizeGrid({ value, onChange }: { value: SizeGridValue; on
 
       <div className="flex items-center justify-between">
         <button type="button" onClick={() => onChange({ ...value, custom: [...value.custom, { label: '', qty: '' }] })} className="text-xs font-bold text-rivix hover:underline inline-flex items-center gap-1.5">
-          <Plus size={14} />Custom size (numbers, one size…)
+          <Plus size={14} />{t('sizes.addCustom')}
         </button>
         <p className="text-sm font-bold text-slate-700">
-          Total: <span className={total > 0 ? 'text-slate-900' : 'text-slate-300'}>{total}</span>
+          {t('sizes.total')} <span className={total > 0 ? 'text-slate-900' : 'text-slate-300'}>{formatNumber(total, locale)}</span>
         </p>
       </div>
     </div>

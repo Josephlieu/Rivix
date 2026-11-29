@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { customerT } from '@/lib/recipient-locale';
 import { createSupabaseServerClient } from '@/lib/supabase-server';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { readAdminSession, TWO_STEP_REQUIRED } from '@/lib/admin-session';
@@ -46,9 +47,10 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     before: { status: 'open' }, after: { status: 'declined' }, note: reason,
   });
 
+  const ct = await customerT(admin, cust?.user_id);
   await notifyUsers(admin, [cust?.user_id], {
     kind: 'order_request_declined',
-    title: r.kind === 'reorder' ? 'Your reorder request was declined' : 'Your quote request was declined',
+    title: r.kind === 'reorder' ? ct.t('notify.request.reorderDeclined') : ct.t('notify.request.quoteDeclined'),
     body: reason,
     link: '/portal/requests',
   });

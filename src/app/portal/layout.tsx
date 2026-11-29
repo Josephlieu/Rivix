@@ -3,6 +3,7 @@ import NotificationBell from '@/components/NotificationBell';
 import AccountMenu from '@/components/AccountMenu';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import { createSupabaseServerClient } from '@/lib/supabase-server';
+import { getT } from '@/i18n/server';
 
 export default async function PortalLayout({
   children,
@@ -11,8 +12,9 @@ export default async function PortalLayout({
 }) {
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
+  const { t } = await getT('customer');
 
-  let companyName = 'Your Account';
+  let companyName = t('nav.yourAccount');
   let initials = '—';
 
   if (user) {
@@ -32,7 +34,7 @@ export default async function PortalLayout({
         .toUpperCase();
     } else {
       // Logged in, but no customer profile has been created for them yet
-      companyName = user.email || 'Your Account';
+      companyName = user.email || t('nav.yourAccount');
       initials = (user.email?.[0] || '?').toUpperCase();
     }
   }
@@ -45,7 +47,7 @@ export default async function PortalLayout({
           <div className="flex items-center gap-4">
             {/* Space for mobile toggle */}
             <div className="w-12 lg:hidden" />
-            <h2 className="text-sm font-black text-slate-800 uppercase tracking-widest italic">Client <span className="text-rivix">Portal</span></h2>
+            <h2 className="text-sm font-black text-slate-800 uppercase tracking-widest italic">{t('nav.clientPortal')} <span className="text-rivix">{t('nav.clientPortalHighlight')}</span></h2>
           </div>
           <div className="flex items-center gap-4">
             <LanguageSwitcher side="customer" />

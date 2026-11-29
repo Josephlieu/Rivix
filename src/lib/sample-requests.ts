@@ -57,7 +57,7 @@ export async function listSamples(admin: SupabaseClient, filter: { customerId?: 
   if (filter.repId) q = q.eq('customer.rep_id', filter.repId);
   const { data } = await q;
   return ((data ?? []) as unknown as Array<Row & { family: { code: string; name: string } | null; customer: { company_name: string; customer_code: string } | null }>).map((r) => ({
-    id: r.id, familyCode: r.family?.code ?? '', familyName: r.family?.name ?? '', spec: r.spec, quantity: r.quantity, note: r.note,
+    id: r.id, familyId: r.family_id, familyCode: r.family?.code ?? '', familyName: r.family?.name ?? '', spec: r.spec, quantity: r.quantity, note: r.note,
     status: r.status, decidedBy: r.decided_by_email, decidedAt: r.decided_at, declineReason: r.decline_reason, createdAt: r.created_at,
     ...(filter.customerId ? {} : { company: r.customer?.company_name ?? '', customerCode: r.customer?.customer_code ?? '' }),
   }));

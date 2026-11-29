@@ -1,58 +1,65 @@
 import Link from 'next/link';
 import { ArrowLeft, FileText } from 'lucide-react';
 import { CornerLanguageSwitcher } from '@/components/LanguageSwitcher';
+import { getT } from '@/i18n/server';
 
-export default function TermsPage() {
+// The terms (French 2026-11-29: AI draft in the `terms.` group, which a fluent speaker must review before
+// launch: scripts/i18n-review-gate.mjs). The English text is unchanged.
+const UPDATED = Date.UTC(2026, 3, 30);
+
+export default async function TermsPage() {
+  const { t, locale } = await getT('customer');
+  const updated = new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(UPDATED);
   return (
     <div className="min-h-screen bg-slate-50 py-20 px-6">
       <CornerLanguageSwitcher side="customer" />
       <div className="max-w-3xl mx-auto space-y-12">
         <Link href="/" className="inline-flex items-center gap-2 text-sm font-bold text-slate-400 hover:text-rivix transition-colors">
           <ArrowLeft size={16} />
-          Back to Home
+          {t('common.backToHome')}
         </Link>
 
         <div className="space-y-6">
           <div className="w-16 h-16 bg-slate-900 text-white rounded-2xl flex items-center justify-center">
             <FileText size={32} />
           </div>
-          <h1 className="text-4xl font-black text-slate-900 tracking-tight">Terms of Service</h1>
-          <p className="text-slate-500 font-medium italic text-sm">Last Updated: April 30, 2026</p>
+          <h1 className="text-4xl font-black text-slate-900 tracking-tight">{t('terms.title')}</h1>
+          <p className="text-slate-500 font-medium italic text-sm">{t('common.lastUpdated', { date: updated })}</p>
         </div>
 
         <div className="prose prose-slate max-w-none space-y-8 text-slate-600 font-medium leading-relaxed">
           <section className="space-y-4">
-            <h2 className="text-xl font-bold text-slate-900">1. Acceptance of Terms</h2>
+            <h2 className="text-xl font-bold text-slate-900">{t('terms.s1Title')}</h2>
             <p>
-              By accessing the RIVIX Compliance Portal, you agree to be bound by these Terms of Service and all applicable laws and regulations.
+              {t('terms.s1Body')}
             </p>
           </section>
 
           <section className="space-y-4">
-            <h2 className="text-xl font-bold text-slate-900">2. Use License</h2>
+            <h2 className="text-xl font-bold text-slate-900">{t('terms.s2Title')}</h2>
             <p>
-              Permission is granted to clients of RIVIX to use this portal for the purpose of tracking orders and accessing compliance documentation for their specific business transactions.
+              {t('terms.s2Body')}
             </p>
           </section>
 
           <section className="space-y-4">
-            <h2 className="text-xl font-bold text-slate-900">3. Accountability</h2>
+            <h2 className="text-xl font-bold text-slate-900">{t('terms.s3Title')}</h2>
             <p>
-              Users are responsible for maintaining the confidentiality of their account access. RIVIX reserves the right to terminate access for any unauthorized or fraudulent use of the platform.
+              {t('terms.s3Body')}
             </p>
           </section>
 
           <section className="space-y-4">
-            <h2 className="text-xl font-bold text-slate-900">4. Disclaimer</h2>
+            <h2 className="text-xl font-bold text-slate-900">{t('terms.s4Title')}</h2>
             <p>
-              The materials on the RIVIX portal are provided for informational purposes related to manufacturing compliance. While we strive for absolute accuracy, RIVIX makes no warranties regarding the suitability of this data for specific legal audits beyond standard industrial requirements.
+              {t('terms.s4Body')}
             </p>
           </section>
 
           <section className="space-y-4">
-            <h2 className="text-xl font-bold text-slate-900">5. Governing Law</h2>
+            <h2 className="text-xl font-bold text-slate-900">{t('terms.s5Title')}</h2>
             <p>
-              These terms are governed by and construed in accordance with the laws of British Columbia, Canada.
+              {t('terms.s5Body')}
             </p>
           </section>
         </div>

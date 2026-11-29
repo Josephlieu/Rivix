@@ -3,8 +3,10 @@
 import { useEffect, useState } from 'react';
 import { Mail, Phone, UserX } from 'lucide-react';
 import { getMyRep, AssignedRep } from '@/lib/storage';
+import { useT } from '@/i18n/client';
 
 export default function RepWidget() {
+  const t = useT();
   const [rep, setRep] = useState<AssignedRep | null>(null);
 
   useEffect(() => {
@@ -14,15 +16,15 @@ export default function RepWidget() {
   if (!rep) {
     return (
       <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
-        <p className="text-[10px] font-bold text-rivix uppercase tracking-widest mb-3">Your RIVIX Rep</p>
+        <p className="text-[10px] font-bold text-rivix uppercase tracking-widest mb-3">{t('nav.yourRep')}</p>
 
         <div className="flex items-center gap-3 mb-3">
           <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 border border-slate-200">
             <UserX size={18} />
           </div>
           <div>
-            <h4 className="text-sm font-bold text-slate-900">Not yet assigned</h4>
-            <p className="text-[11px] text-slate-500 font-medium">Handled directly by RIVIX</p>
+            <h4 className="text-sm font-bold text-slate-900">{t('nav.repNotAssigned')}</h4>
+            <p className="text-[11px] text-slate-500 font-medium">{t('nav.repHandledDirectly')}</p>
           </div>
         </div>
 
@@ -31,7 +33,7 @@ export default function RepWidget() {
           className="flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-rivix transition-colors"
         >
           <Mail size={14} className="text-slate-400" />
-          Contact support: info@rivix.ca
+          {t('nav.contactSupport', { email: 'info@rivix.ca' })}
         </a>
       </div>
     );
@@ -39,7 +41,7 @@ export default function RepWidget() {
 
   return (
     <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
-      <p className="text-[10px] font-bold text-rivix uppercase tracking-widest mb-3">Your RIVIX Rep</p>
+      <p className="text-[10px] font-bold text-rivix uppercase tracking-widest mb-3">{t('nav.yourRep')}</p>
 
       <div className="flex items-center gap-3 mb-4">
         <div className="relative">
@@ -49,8 +51,8 @@ export default function RepWidget() {
           <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
         </div>
         <div>
-          <h4 className="text-sm font-bold text-slate-900">{rep.name}</h4>
-          {rep.title && <p className="text-[11px] text-slate-500 font-medium">{rep.title}</p>}
+          <h4 translate="no" className="text-sm font-bold text-slate-900">{rep.name}</h4>
+          {rep.title && <p translate="no" className="text-[11px] text-slate-500 font-medium">{rep.title}</p>}
         </div>
       </div>
 

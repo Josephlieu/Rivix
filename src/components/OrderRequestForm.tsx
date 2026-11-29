@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Plus, Trash2, Loader2, AlertCircle, Send } from 'lucide-react';
 import SizeGrid, { SizeGridValue, emptySizeGrid, gridToSizes, gridTotal, sizesToGrid } from '@/components/SizeGrid';
+import { useT, useErrorText } from '@/i18n/client';
 
 interface Item { product_name: string; sizes: SizeGridValue; branding: string }
 const newItem = (): Item => ({ product_name: '', sizes: emptySizeGrid(), branding: '' });
@@ -24,6 +25,7 @@ export default function OrderRequestForm({
   onCancel?: () => void;
 }) {
   const router = useRouter();
+  const t = useT(), errText = useErrorText();
   const [items, setItems] = useState<Item[]>(
     initialItems.length ? initialItems.map((it) => ({ product_name: it.product_name, sizes: sizesToGrid(it.sizes), branding: it.branding || '' })) : [newItem()]
   );
@@ -36,7 +38,7 @@ export default function OrderRequestForm({
     e.preventDefault();
     setError(null);
     const empty = items.findIndex((it) => gridTotal(it.sizes) < 1);
-    if (empty !== -1) { setError(`Product ${empty + 1}: enter a quantity for at least one size.`); return; }
+    if (empty !== -1) { setError(t('portal.reqform.productNeedsQty', { n: empty + 1 })); return; }
     setSending(true);
     const res = await fetch('/api/portal/order-requests', {
       method: 'POST',
@@ -49,7 +51,7 @@ export default function OrderRequestForm({
       }),
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) { setError(data.error || 'Could not send the request.'); setSending(false); return; }
+    if (!res.ok) { setError(errText(data.error, t('portal.reqform.couldNotSend'))); setSending(false); return; }
     router.push('/portal/requests?sent=1');
   };
 
@@ -59,10 +61,10 @@ export default function OrderRequestForm({
   return (
     <form onSubmit={submit} className="bg-white rounded-3xl border border-slate-100 shadow-sm p-5 sm:p-8 space-y-5">
       <div>
-        <h3 className="font-bold text-slate-900">{kind === 'reorder' ? `Reorder ${sourceBatch || ''}`.trim() : 'Request a quote'}</h3>
+        <h3 className="font-bold text-slate-900">{kind === 'reorder' ? t('portal.reqform.reorder', { batch: sourceBatch || '' }).trim() : t('portal.requests.requestQuote')}</h3>
         <p className="text-sm text-slate-500 mt-1">
-          {kind === 'reorder' ? 'Change the quantities if you need to and add a note. ' : 'Tell us what you need. '}
-          This sends a request to your sales rep (or RIVIX directly); it is not an order yet. You will see the answer on your Requests page.
+          {kind === 'reorder' ? t('portal.reqform.reorderHint') : t('portal.reqform.quoteHint')}{' '}
+          {t('portal.reqform.notAnOrder')}
         </p>
       </div>
       {error && (
@@ -73,39 +75,39 @@ export default function OrderRequestForm({
       {items.map((it, i) => (
         <div key={i} className="rounded-2xl border border-slate-100 p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-black text-slate-400 uppercase tracking-widest">Product {i + 1}</p>
+            <p className="text-xs font-black text-slate-400 uppercase tracking-widest">{t('portal.reqform.product', { n: i + 1 })}</p>
             {items.length > 1 && (
-              <button type="button" onClick={() => setItems((l) => l.filter((_, idx) => idx !== i))} className="p-1.5 text-slate-400 hover:text-red-500" aria-label={`Remove product ${i + 1}`}>
+              <button type="button" onClick={() => setItems((l) => l.filter((_, idx) => idx !== i))} className="p-1.5 text-slate-400 hover:text-red-500" aria-label={t('portal.reqform.removeProduct', { n: i + 1 })}>
                 <Trash2 size={16} />
               </button>
             )}
           </div>
           <div className="space-y-1.5">
-            <label className={label}>Product *</label>
-            <input required maxLength={200} className={input} value={it.product_name} onChange={(e) => setItem(i, { product_name: e.target.value })} placeholder="Hi-vis jacket" />
+            <label className={label}>{t('portal.reqform.productLabel')}</label>
+            <input required maxLength={200} className={input} value={it.product_name} onChange={(e) => setItem(i, { product_name: e.target.value })} placeholder={t('portal.reqform.productPlaceholder')} />
           </div>
           <div className="space-y-1.5">
-            <label className={label}>Sizes &amp; quantities *</label>
+            <label className={label}>{t('portal.reqform.sizes')}</label>
             <SizeGrid value={it.sizes} onChange={(v) => setItem(i, { sizes: v })} />
           </div>
           <div className="space-y-1.5">
-            <label className={label}>Branding</label>
-            <textarea rows={2} maxLength={1000} className={input} value={it.branding} onChange={(e) => setItem(i, { branding: e.target.value })} placeholder="Logo on back, 30 cm, white on navy" />
+            <label className={label}>{t('portal.reqform.branding')}</label>
+            <textarea rows={2} maxLength={1000} className={input} value={it.branding} onChange={(e) => setItem(i, { branding: e.target.value })} placeholder={t('portal.reqform.brandingPlaceholder')} />
           </div>
         </div>
       ))}
       <button type="button" onClick={() => setItems((l) => [...l, newItem()])} className="text-sm font-bold text-rivix hover:underline inline-flex items-center gap-2">
-        <Plus size={16} />Add another product
+        <Plus size={16} />{t('portal.reqform.addProduct')}
       </button>
       <div className="space-y-1.5">
-        <label className={label}>Note</label>
-        <textarea rows={3} maxLength={1000} className={input} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Delivery date, changes from last time, anything we should know" />
+        <label className={label}>{t('portal.reqform.note')}</label>
+        <textarea rows={3} maxLength={1000} className={input} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('portal.reqform.notePlaceholder')} />
       </div>
       <div className="flex gap-3">
         <button disabled={sending} className="bg-slate-950 text-white px-6 py-3 rounded-xl font-bold text-sm hover:bg-rivix transition-all flex items-center gap-2 disabled:opacity-60">
-          {sending ? <Loader2 className="animate-spin" size={16} /> : <Send size={16} />}Send request
+          {sending ? <Loader2 className="animate-spin" size={16} /> : <Send size={16} />}{t('portal.reqform.send')}
         </button>
-        {onCancel && <button type="button" onClick={onCancel} className="px-6 py-3 rounded-xl font-bold text-sm text-slate-500 hover:bg-slate-50">Cancel</button>}
+        {onCancel && <button type="button" onClick={onCancel} className="px-6 py-3 rounded-xl font-bold text-sm text-slate-500 hover:bg-slate-50">{t('portal.common.cancel')}</button>}
       </div>
     </form>
   );

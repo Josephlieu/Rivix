@@ -29,6 +29,8 @@ import {
 import { cn } from '@/lib/utils';
 import RepWidget from './RepWidget';
 import { supabaseBrowser as supabase } from '@/lib/supabase-browser';
+import { useT } from '@/i18n/client';
+import type { MessageKey } from '@/i18n/translate';
 
 interface SidebarProps {
   mode: 'admin' | 'client' | 'rep';
@@ -49,21 +51,22 @@ const adminLinks = [
   { href: '/admin/audit-log', label: 'Audit log', icon: ScrollText },
 ];
 
-const clientLinks = [
-  { href: '/portal', label: 'Overview', icon: LayoutDashboard },
-  { href: '/portal/orders', label: 'My Orders', icon: FileText },
-  { href: '/portal/browse', label: 'Browse products', icon: Store },
-  { href: '/portal/quote', label: 'Quote cart', icon: ShoppingCart },
-  { href: '/portal/saved', label: 'Saved', icon: Heart },
-  { href: '/portal/requests', label: 'Requests', icon: ClipboardList },
-  { href: '/portal/products', label: 'Product Specs', icon: Package },
-  { href: '/portal/catalogs', label: 'Catalogs', icon: BookOpen },
+// Customer links carry a message key (2026-11-29): the customer side is translated; staff links stay English for now.
+const clientLinks: { href: string; label: string; key: MessageKey; icon: typeof LayoutDashboard }[] = [
+  { href: '/portal', label: 'Overview', key: 'nav.overview', icon: LayoutDashboard },
+  { href: '/portal/orders', label: 'My Orders', key: 'nav.myOrders', icon: FileText },
+  { href: '/portal/browse', label: 'Browse products', key: 'nav.browse', icon: Store },
+  { href: '/portal/quote', label: 'Quote cart', key: 'nav.quoteCart', icon: ShoppingCart },
+  { href: '/portal/saved', label: 'Saved', key: 'nav.saved', icon: Heart },
+  { href: '/portal/requests', label: 'Requests', key: 'nav.requests', icon: ClipboardList },
+  { href: '/portal/products', label: 'Product Specs', key: 'nav.productSpecs', icon: Package },
+  { href: '/portal/catalogs', label: 'Catalogs', key: 'nav.catalogs', icon: BookOpen },
   // Uniform Replication removed from the customer side per the 2026-09-25
   // decision — it's a purely internal Admin/Sales Rep workflow now, the
   // customer never gets access to the creation tool or any part of it.
   // { href: '/portal/replication', label: 'Uniform Replication', icon: FileUp },
-  { href: '/portal/certificates', label: 'Documents', icon: ShieldCheck },
-  { href: '/portal/account', label: 'Account', icon: UserCircle },
+  { href: '/portal/certificates', label: 'Documents', key: 'nav.documents', icon: ShieldCheck },
+  { href: '/portal/account', label: 'Account', key: 'nav.account', icon: UserCircle },
 ];
 
 const repLinks = [
@@ -92,6 +95,7 @@ const isLinkActive = (pathname: string, href: string, siblings: { href: string }
 export default function Sidebar({ mode }: SidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const t = useT(); // staff pages get English (their layouts provide en-CA / en-US)
   const [isOpen, setIsOpen] = useState(false);
   // Desktop only: shrink to an icon strip. Remembered per browser (a convenience; the page works without it).
   const [collapsed, setCollapsed] = useState(false);
@@ -106,7 +110,7 @@ export default function Sidebar({ mode }: SidebarProps) {
     });
   };
   const c = collapsed; // the phone drawer is never collapsed: every "c &&" class below is lg: only
-  const links = mode === 'admin' ? adminLinks : mode === 'rep' ? repLinks : clientLinks;
+  const links: { href: string; label: string; icon: typeof LayoutDashboard }[] = mode === 'admin' ? adminLinks : mode === 'rep' ? repLinks : clientLinks.map((l) => ({ ...l, label: t(l.key) }));
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
@@ -130,12 +134,12 @@ export default function Sidebar({ mode }: SidebarProps) {
             priority
           />
         </div>
-        <p className={cn("absolute top-[78px] left-6 whitespace-nowrap text-[10px] text-slate-400 font-bold tracking-[0.2em] uppercase transition-opacity duration-300 motion-reduce:transition-none", c && "lg:opacity-0 lg:pointer-events-none")}>Compliance Portal</p>
+        <p className={cn("absolute top-[78px] left-6 whitespace-nowrap text-[10px] text-slate-400 font-bold tracking-[0.2em] uppercase transition-opacity duration-300 motion-reduce:transition-none", c && "lg:opacity-0 lg:pointer-events-none")}>{t('nav.compliancePortal')}</p>
         <button
           type="button"
           onClick={toggleCollapsed}
-          aria-label={c ? 'Expand sidebar' : 'Collapse sidebar'}
-          title={c ? 'Expand sidebar' : 'Collapse sidebar'}
+          aria-label={c ? t('nav.expand') : t('nav.collapse')}
+          title={c ? t('nav.expand') : t('nav.collapse')}
           className={cn(
             "hidden lg:flex absolute items-center justify-center w-8 h-8 rounded-lg text-slate-400 hover:text-rivix hover:bg-white transition-[left,top,color,background-color] duration-300 ease-in-out motion-reduce:transition-none",
             c ? "top-[68px] left-[22px]" : "top-5 left-[208px]"
@@ -176,15 +180,15 @@ export default function Sidebar({ mode }: SidebarProps) {
         {mode === 'client' && <div className={cn("overflow-hidden transition-[opacity,max-height] duration-300 motion-reduce:transition-none max-h-96", c && "lg:opacity-0 lg:max-h-0")}><RepWidget /></div>}
         <button
           onClick={handleSignOut}
-          title={c ? 'Sign out' : undefined}
-          aria-label="Sign out"
+          title={c ? t('nav.signOut') : undefined}
+          aria-label={t('nav.signOut')}
           className={cn(
             "flex items-center gap-3 px-4 py-3 text-sm font-bold text-slate-400 hover:text-rivix transition-all duration-300 motion-reduce:transition-none w-full rounded-xl hover:bg-white/50",
             c && "lg:px-[17px]"
           )}
         >
           <LogOut size={18} className="shrink-0" />
-          <span className={cn("whitespace-nowrap overflow-hidden transition-[opacity,max-width] duration-300 motion-reduce:transition-none max-w-[180px]", c && "lg:opacity-0 lg:max-w-0")}>Sign Out</span>
+          <span className={cn("whitespace-nowrap overflow-hidden transition-[opacity,max-width] duration-300 motion-reduce:transition-none max-w-[180px]", c && "lg:opacity-0 lg:max-w-0")}>{t('nav.signOut')}</span>
         </button>
       </div>
     </>
@@ -195,7 +199,7 @@ export default function Sidebar({ mode }: SidebarProps) {
       {/* Mobile Toggle Button */}
       <button
         onClick={() => setIsOpen(true)}
-        aria-label="Open menu"
+        aria-label={t('nav.openMenu')}
         className={cn(
           "lg:hidden fixed top-3 left-4 z-[45] p-2.5 bg-white border border-slate-200 rounded-xl shadow-md text-slate-600 hover:text-rivix transition-all",
           isOpen && "invisible"
@@ -221,7 +225,7 @@ export default function Sidebar({ mode }: SidebarProps) {
         {/* Close button lives inside the drawer (top-right) so it never covers the logo */}
         <button
           onClick={() => setIsOpen(false)}
-          aria-label="Close menu"
+          aria-label={t('nav.closeMenu')}
           className="lg:hidden absolute top-4 right-4 z-10 p-2 bg-white border border-slate-200 rounded-xl text-slate-500 hover:text-rivix transition-all"
         >
           <X size={18} />

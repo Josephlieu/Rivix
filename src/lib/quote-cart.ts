@@ -7,6 +7,8 @@ import { publishedFamilies, publishedFamily, loadSettings, type FamilyView } fro
 import { MAX_LINES, ONE_SIZE, checkSizes, checkSpec, lineTotal, minimumCheck, toRequestItem, type Settings, type SizeQty, type Spec } from '@/lib/catalog-families';
 import { submitOrderRequest } from '@/lib/order-request-submit';
 import type { RequestItem } from '@/lib/order-requests-shared';
+import type { Locale } from '@/i18n/config';
+import { displaysForIds } from '@/lib/family-display-server';
 
 export const LINE_COLUMNS = 'id, draft_id, family_id, spec, sizes, sort, created_at, updated_at';
 const DRAFT_COLUMNS = 'id, note, submitting_at, last_submitted_at';
@@ -30,7 +32,8 @@ const recent = (t: string | null) => Boolean(t && Date.now() - Date.parse(t) < C
 export const isSubmitting = (d: Draft | null) => Boolean(d && recent(d.submitting_at));
 
 /** The cart as the customer sees it: lines with the family's name and code, totals and the minimum note (one round of reads). */
-export async function cartView(admin: SupabaseClient, customerId: string) {
+/** `locale`: a customer page in French also gets `display` per family (labels only; the lines keep the English values). */
+export async function cartView(admin: SupabaseClient, customerId: string, locale: Locale = 'en-CA') {
   const [settings, { data }] = await Promise.all([
     loadSettings(admin),
     admin.from('quote_drafts').select(`note, lines:quote_draft_lines(${LINE_COLUMNS}, family:product_families(code, name, visible_to_customers, active))`).eq('customer_id', customerId).maybeSingle(),
@@ -38,7 +41,9 @@ export async function cartView(admin: SupabaseClient, customerId: string) {
   type Joined = LineRow & { family: { code: string; name: string; visible_to_customers: boolean; active: boolean } | null };
   const d = data as unknown as { note: string | null; lines: Joined[] } | null;
   const lines = [...(d?.lines ?? [])].sort((a, b) => a.sort - b.sort || a.created_at.localeCompare(b.created_at));
+  const display = locale.startsWith('en') ? undefined : await displaysForIds(admin, lines.map((l) => l.family_id), locale);
   return {
+    ...(display ? { display } : {}),
     note: d?.note ?? null,
     settings: { min_order_qty: settings.min_order_qty, note_below_qty: settings.note_below_qty },
     lines: lines.map((l) => {

@@ -23,3 +23,14 @@ export function flatMessages(locale: Locale): Messages {
 const cache = new Map<Locale, Messages>();
 export const messagesFor = (locale: Locale): Messages => { let m = cache.get(locale); if (!m) { m = flatMessages(locale); cache.set(locale, m); } return m; };
 export const tFor = (locale: Locale): T => translator(locale, messagesFor(locale));
+
+/** Groups only the server uses (emails, notifications as written, and the privacy and terms pages, drawn on the server).
+ *  The browser never gets them (2026-11-29): smaller pages, and no server-only wording in a page's HTML. */
+export const SERVER_ONLY_GROUPS = ['email.', 'notify.', 'privacy.', 'terms.'] as const;
+const clientCache = new Map<Locale, Messages>();
+/** The messages a page sends to the browser: its locale's, without the server-only groups. */
+export const clientMessagesFor = (locale: Locale): Messages => {
+  let m = clientCache.get(locale);
+  if (!m) { m = Object.fromEntries(Object.entries(messagesFor(locale)).filter(([k]) => !SERVER_ONLY_GROUPS.some((g) => k.startsWith(g)))); clientCache.set(locale, m); }
+  return m;
+};

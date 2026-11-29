@@ -6,6 +6,7 @@ import { Bell, Loader2, CheckCheck, Check } from 'lucide-react';
 import { supabaseBrowser } from '@/lib/supabase-browser';
 import { notificationIcon, timeAgo } from '@/lib/notification-ui';
 import { formatDateTime } from '@/lib/format';
+import { useT, useLocale } from '@/i18n/client';
 
 interface Notif {
   id: string;
@@ -23,6 +24,7 @@ const PAGE = 30;
 // the query only ever returns their own.
 export default function NotificationsPage() {
   const router = useRouter();
+  const t = useT(), locale = useLocale(); // shared with staff (English there)
   const [items, setItems] = useState<Notif[]>([]);
   const [filter, setFilter] = useState<'all' | 'unread'>('all');
   const [loading, setLoading] = useState(true);
@@ -88,12 +90,12 @@ export default function NotificationsPage() {
     <div className="max-w-3xl space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Notifications</h1>
-          <p className="text-slate-500">Everything that has happened on your orders and account.</p>
+          <h1 className="text-2xl font-bold text-slate-900">{t('notifications.title')}</h1>
+          <p className="text-slate-500">{t('notifications.subtitle')}</p>
         </div>
         {unread > 0 && (
           <button onClick={markAll} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600 hover:border-rivix hover:text-rivix transition-all self-start">
-            <CheckCheck size={15} />Mark all read
+            <CheckCheck size={15} />{t('notifications.markAll')}
           </button>
         )}
       </div>
@@ -105,7 +107,7 @@ export default function NotificationsPage() {
             onClick={() => setFilter(f)}
             className={`px-4 py-2 rounded-xl text-xs font-bold capitalize transition-all ${filter === f ? 'bg-slate-950 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:border-rivix'}`}
           >
-            {f}
+            {f === 'all' ? t('notifications.all') : t('notifications.unread')}
           </button>
         ))}
       </div>
@@ -116,7 +118,7 @@ export default function NotificationsPage() {
         {!loading && items.length === 0 && (
           <div className="py-16 text-center space-y-2">
             <Bell size={24} className="mx-auto text-slate-300" />
-            <p className="text-sm font-semibold text-slate-400">{filter === 'unread' ? 'No unread notifications' : 'No notifications yet'}</p>
+            <p className="text-sm font-semibold text-slate-400">{filter === 'unread' ? t('notifications.noneUnread') : t('notifications.none')}</p>
           </div>
         )}
 
@@ -129,9 +131,9 @@ export default function NotificationsPage() {
                   <button onClick={() => open(n)} className="flex-1 min-w-0 text-left pl-5 sm:pl-8 pr-3 py-5 hover:bg-slate-50 transition-colors flex gap-4">
                     <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${color}`}><Icon size={16} /></div>
                     <div className="flex-1 min-w-0 space-y-0.5">
-                      <p className={`text-sm leading-snug ${n.read_at ? 'font-semibold text-slate-600' : 'font-bold text-slate-900'}`}>{n.title}</p>
-                      {n.body && <p className="text-xs text-slate-500 leading-relaxed">{n.body}</p>}
-                      <p className="text-[11px] font-bold text-slate-400 pt-1">{timeAgo(n.created_at)} · {formatDateTime(n.created_at)}</p>
+                      <p className={`text-sm leading-snug ${n.read_at ? 'font-semibold text-slate-600' : 'font-bold text-slate-900'}`} data-stored-text>{n.title}</p>
+                      {n.body && <p data-stored-text className="text-xs text-slate-500 leading-relaxed">{n.body}</p>}
+                      <p className="text-[11px] font-bold text-slate-400 pt-1">{timeAgo(n.created_at, t, locale)} · {formatDateTime(n.created_at, undefined, locale)}</p>
                     </div>
                   </button>
                   {!n.read_at && (
@@ -140,7 +142,7 @@ export default function NotificationsPage() {
                       className="px-4 sm:px-6 flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-emerald-600 hover:bg-emerald-50/60 transition-colors whitespace-nowrap"
                     >
                       <span className="w-6 h-6 rounded-full border border-current flex items-center justify-center"><Check size={12} /></span>
-                      <span className="hidden sm:inline">Mark as read</span>
+                      <span className="hidden sm:inline">{t('notifications.markRead')}</span>
                     </button>
                   )}
                 </div>
@@ -152,7 +154,7 @@ export default function NotificationsPage() {
         {!loading && more && (
           <div className="p-4 border-t border-slate-100 text-center">
             <button onClick={loadMore} disabled={loadingMore} className="px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:border-rivix hover:text-rivix disabled:opacity-50 transition-all">
-              {loadingMore ? 'Loading…' : 'Load more'}
+              {loadingMore ? t('portal.common.loading') : t('notifications.loadMore')}
             </button>
           </div>
         )}

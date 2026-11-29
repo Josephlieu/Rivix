@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { customerLocale, customerT } from '@/lib/recipient-locale';
+import type { MessageKey } from '@/i18n/translate';
 import { getAdminIdentity } from '@/lib/require-admin';
 import { createAdminClient } from '@/lib/supabase-admin';
-import { checkField, isRequestField, FIELD_LABELS, type RequestField } from '@/lib/account-fields';
+import { checkField, isRequestField, type RequestField } from '@/lib/account-fields';
 import { notifyUsers } from '@/lib/notify';
 import { sendEmail } from '@/lib/email';
 import { loginEmailChangeEmail } from '@/lib/account-emails';
@@ -59,7 +61,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
       const { error: cErr } = await admin.from('customers').update({ contact_email: newEmail }).eq('id', customer.id);
       if (cErr) console.error('contact_email update after login change failed:', cErr.message);
       applied = { old: oldEmail ?? reqRow.old_value ?? null, new: newEmail };
-      const r = await sendEmail(loginEmailChangeEmail({ oldEmail, newEmail, company: customer.company_name, stage: 'approved' }));
+      const r = await sendEmail(loginEmailChangeEmail({ oldEmail, newEmail, company: customer.company_name, stage: 'approved', locale: await customerLocale(admin, customer.user_id) }));
       oldAddressNotice = r.ok ? (r.dryRun ? 'dry_run' : 'sent') : 'failed';
       if (!r.ok) {
         console.error('login email change notice failed:', r.error);
@@ -81,10 +83,11 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     note,
   });
 
-  const label = FIELD_LABELS[field];
+  const ct = await customerT(admin, customer.user_id);
+  const label = ct.t(`account.field.${field}` as MessageKey).toLowerCase();
   await notifyUsers(admin, [customer.user_id], {
     kind: 'account_change_decided',
-    title: decision === 'approve' ? `Your ${label.toLowerCase()} change was approved` : `Your ${label.toLowerCase()} change was not approved`,
+    title: decision === 'approve' ? ct.t('notify.account.approved', { field: label }) : ct.t('notify.account.rejected', { field: label }),
     body: decision === 'approve' ? null : note,
     link: '/portal/account',
   });

@@ -3,12 +3,14 @@
 import { useState, useEffect, useRef } from 'react';
 import { getMyOrders, OrderData } from '@/lib/storage';
 import { Package, Search, Filter, ArrowUpRight, CheckCircle2, Clock, Check, Truck } from 'lucide-react';
-import OrderStatusBadge from '@/components/OrderStatusBadge';
+import OrderStatusBadge, { useStatusLabel } from '@/components/OrderStatusBadge';
+import { useT, useLocale } from '@/i18n/client';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { formatDate } from '@/lib/format';
 
 export default function OrdersPage() {
+  const t = useT(), locale = useLocale(), statusLabel = useStatusLabel();
   const [orders, setOrders] = useState<OrderData[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string | null>(null);
@@ -46,8 +48,8 @@ export default function OrdersPage() {
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Order History</h1>
-          <p className="text-slate-500">Track your orders and see their progress.</p>
+          <h1 className="text-2xl font-bold text-slate-900">{t('portal.orders.title')}</h1>
+          <p className="text-slate-500">{t('portal.orders.subtitle')}</p>
         </div>
         
         <div className="flex items-center gap-3">
@@ -55,7 +57,7 @@ export default function OrdersPage() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
             <input 
               type="text" 
-              placeholder="Search orders..."
+              placeholder={t('portal.orders.search')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-rivix/20 focus:border-rivix outline-none transition-all w-full sm:w-64"
@@ -64,6 +66,8 @@ export default function OrdersPage() {
           <div className="relative" ref={filterRef}>
             <button
               onClick={() => setFilterOpen((v) => !v)}
+              aria-label={t('portal.orders.filter')}
+              title={t('portal.orders.filter')}
               className={cn(
                 "p-2 bg-white border rounded-xl transition-colors",
                 statusFilter ? "border-rivix text-rivix" : "border-slate-200 text-slate-500 hover:text-rivix"
@@ -78,7 +82,7 @@ export default function OrdersPage() {
                   onClick={() => { setStatusFilter(null); setFilterOpen(false); }}
                   className="w-full flex items-center justify-between px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-rivix transition-colors"
                 >
-                  All statuses
+                  {t('portal.orders.allStatuses')}
                   {!statusFilter && <Check size={14} />}
                 </button>
                 {statuses.map((status) => (
@@ -87,7 +91,7 @@ export default function OrdersPage() {
                     onClick={() => { setStatusFilter(status); setFilterOpen(false); }}
                     className="w-full flex items-center justify-between px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-rivix transition-colors"
                   >
-                    {status}
+                    {statusLabel(status)}
                     {statusFilter === status && <Check size={14} />}
                   </button>
                 ))}
@@ -101,12 +105,12 @@ export default function OrdersPage() {
         <table className="w-full text-left min-w-[860px]">
           <thead className="bg-slate-50/50 border-b border-slate-100">
             <tr>
-              <th className="px-4 sm:px-8 py-5 text-xs font-bold text-slate-400 uppercase tracking-widest">Order #</th>
-              <th className="px-4 sm:px-8 py-5 text-xs font-bold text-slate-400 uppercase tracking-widest">Product</th>
-              <th className="px-4 sm:px-8 py-5 text-xs font-bold text-slate-400 uppercase tracking-widest">Quantity</th>
-              <th className="px-4 sm:px-8 py-5 text-xs font-bold text-slate-400 uppercase tracking-widest">Order date</th>
-              <th className="px-4 sm:px-8 py-5 text-xs font-bold text-slate-400 uppercase tracking-widest">PO number</th>
-              <th className="px-4 sm:px-8 py-5 text-xs font-bold text-slate-400 uppercase tracking-widest">Stage</th>
+              <th className="px-4 sm:px-8 py-5 text-xs font-bold text-slate-400 uppercase tracking-widest">{t('portal.common.orderNo')}</th>
+              <th className="px-4 sm:px-8 py-5 text-xs font-bold text-slate-400 uppercase tracking-widest">{t('portal.common.product')}</th>
+              <th className="px-4 sm:px-8 py-5 text-xs font-bold text-slate-400 uppercase tracking-widest">{t('portal.common.quantity')}</th>
+              <th className="px-4 sm:px-8 py-5 text-xs font-bold text-slate-400 uppercase tracking-widest">{t('portal.orders.orderDate')}</th>
+              <th className="px-4 sm:px-8 py-5 text-xs font-bold text-slate-400 uppercase tracking-widest">{t('portal.orders.poNumber')}</th>
+              <th className="px-4 sm:px-8 py-5 text-xs font-bold text-slate-400 uppercase tracking-widest">{t('portal.orders.stage')}</th>
               <th className="px-4 sm:px-8 py-5 text-xs font-bold text-slate-400 uppercase tracking-widest"></th>
             </tr>
           </thead>
@@ -114,30 +118,30 @@ export default function OrdersPage() {
             {filteredOrders.length === 0 && (
               <tr>
                 <td colSpan={7} className="px-4 sm:px-8 py-10 text-center text-sm text-slate-400">
-                  {orders.length === 0 ? 'No orders yet.' : 'No orders match your search or filter.'}
+                  {orders.length === 0 ? t('portal.common.noOrdersYet') : t('portal.orders.noMatch')}
                 </td>
               </tr>
             )}
             {filteredOrders.map((order) => (
               <tr key={order.id} className="hover:bg-slate-50/50 transition-colors group">
                 <td className="px-4 sm:px-8 py-6 whitespace-nowrap">
-                  <p className="font-bold text-slate-900 mb-0.5">{order.batch_number}</p>
+                  <p translate="no" className="font-bold text-slate-900 mb-0.5">{order.batch_number}</p>
                 </td>
 
                 <td className="px-4 sm:px-8 py-6">
-                  <p className="text-sm font-semibold text-slate-700">{order.product_name}</p>
-                  {order.material && <p className="text-xs text-slate-400">{order.material}</p>}
+                  <p translate="no" className="text-sm font-semibold text-slate-700">{order.product_name}</p>
+                  {order.material && <p translate="no" className="text-xs text-slate-400">{order.material}</p>}
                 </td>
-                <td className="px-4 sm:px-8 py-6 text-sm font-bold text-slate-600 whitespace-nowrap">{order.quantity} Units</td>
+                <td className="px-4 sm:px-8 py-6 text-sm font-bold text-slate-600 whitespace-nowrap">{t('portal.common.units', { count: Number(order.quantity) || 0 })}</td>
                 <td className="px-4 sm:px-8 py-6 text-sm text-slate-500 whitespace-nowrap">
-                  {formatDate(order.order_date || order.created_at)}
+                  {formatDate(order.order_date || order.created_at, undefined, locale)}
                 </td>
-                <td className="px-4 sm:px-8 py-6 text-sm text-slate-600 whitespace-nowrap">{order.po_number || <span className="text-slate-300">—</span>}</td>
+                <td translate="no" className="px-4 sm:px-8 py-6 text-sm text-slate-600 whitespace-nowrap">{order.po_number || <span className="text-slate-300">—</span>}</td>
                 <td className="px-4 sm:px-8 py-6">
                   <div className="flex items-center gap-2">
                     <OrderStatusBadge status={order.status} />
                     {order.tracking_number && (
-                      <span title={`Tracking: ${order.tracking_number}`} className="text-slate-400"><Truck size={16} /></span>
+                      <span title={t('portal.orders.tracking', { number: order.tracking_number })} className="text-slate-400"><Truck size={16} /></span>
                     )}
                   </div>
                 </td>
@@ -147,7 +151,7 @@ export default function OrdersPage() {
                     href={`/portal/orders/${order.batch_number}`}
                     className="inline-flex items-center gap-1 px-4 py-2 bg-slate-50 group-hover:bg-rivix text-xs font-bold text-slate-400 group-hover:text-white rounded-lg transition-all"
                   >
-                    Details
+                    {t('portal.orders.details')}
                     <ArrowUpRight size={14} />
                   </Link>
                 </td>

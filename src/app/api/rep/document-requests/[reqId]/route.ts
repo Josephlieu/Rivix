@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { customerT } from '@/lib/recipient-locale';
+import type { MessageKey } from '@/i18n/translate';
 import { getCurrentRep } from '@/lib/current-rep';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { adminUserIds, customerParties, notifyUsers } from '@/lib/notify';
@@ -40,18 +42,22 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ re
       link: `/admin/orders/${r.order_id}`,
       order_id: r.order_id,
     });
+    const ct = await customerT(admin, parties.customerUserId);
+    const docType = ((k) => (ct.t(k) === k ? r.doc_type : ct.t(k)))(`docType.${r.doc_type}` as MessageKey);
     await notifyUsers(admin, [parties.customerUserId], {
       kind: 'request_update',
-      title: 'Your document request is being handled',
-      body: `${r.doc_type} for ${batch} — ${rep.name} has passed it to RIVIX.`,
+      title: ct.t('notify.docreq.handled'),
+      body: ct.t('notify.docreq.handledBody', { docType, batch, rep: rep.name }),
       link: `/portal/orders/${batch}`,
       order_id: r.order_id,
     });
   } else {
+    const ct = await customerT(admin, parties.customerUserId);
+    const docType = ((k) => (ct.t(k) === k ? r.doc_type : ct.t(k)))(`docType.${r.doc_type}` as MessageKey);
     await notifyUsers(admin, [parties.customerUserId], {
       kind: 'request_update',
-      title: 'About your document request',
-      body: `${rep.name} closed your request for ${r.doc_type} (${batch}). Please contact them if you still need it.`,
+      title: ct.t('notify.docreq.closed'),
+      body: ct.t('notify.docreq.closedBody', { rep: rep.name, docType, batch }),
       link: `/portal/orders/${batch}`,
       order_id: r.order_id,
     });

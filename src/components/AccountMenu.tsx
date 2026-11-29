@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { UserCircle, LogOut, ChevronDown } from 'lucide-react';
 import { supabaseBrowser } from '@/lib/supabase-browser';
+import { useT } from '@/i18n/client';
 
 interface AccountMenuProps {
   name: string;
@@ -17,6 +18,7 @@ export default function AccountMenu({ name, initials, profileHref, signOutHref =
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
+  const t = useT();
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -39,7 +41,7 @@ export default function AccountMenu({ name, initials, profileHref, signOutHref =
         onClick={() => setOpen((v) => !v)}
         className="flex items-center gap-2 sm:gap-4 sm:border-l sm:border-slate-200 sm:pl-4 hover:opacity-80 transition-opacity"
       >
-        <span className="hidden sm:inline text-[10px] text-slate-400 font-bold uppercase tracking-widest">{name}</span>
+        <span translate="no" className="hidden sm:inline text-[10px] text-slate-400 font-bold uppercase tracking-widest">{name}</span>
         <div className="w-8 h-8 rounded-full bg-rivix/10 border border-rivix/20 flex items-center justify-center text-[10px] font-bold text-rivix">
           {initials}
         </div>
@@ -55,7 +57,7 @@ export default function AccountMenu({ name, initials, profileHref, signOutHref =
               className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-rivix transition-colors"
             >
               <UserCircle size={16} />
-              View Profile
+              {t('nav.viewProfile')}
             </Link>
           )}
           <button
@@ -63,7 +65,7 @@ export default function AccountMenu({ name, initials, profileHref, signOutHref =
             className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-rivix transition-colors"
           >
             <LogOut size={16} />
-            Sign Out
+            {t('nav.signOut')}
           </button>
         </div>
       )}

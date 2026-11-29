@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getSessionCustomer } from '@/lib/session-customer';
 import { publishedFamilies, publishedFamily } from '@/lib/catalog-public';
 import { readJson } from '@/lib/catalog-route';
+import { getT } from '@/i18n/server';
+import { familyDisplays } from '@/lib/family-display-server';
 
 // The signed-in customer's own saved list (2026-11-26). GET: saved families that are still published (customer-safe
 // views). POST { family_id }: save a published family (saving twice is fine).
@@ -11,7 +13,9 @@ export async function GET() {
   const ids = (data ?? []).map((r) => r.family_id as string);
   const fams = await publishedFamilies(me.admin, { ids });
   const order = new Map(ids.map((id, i) => [id, i]));
-  return NextResponse.json({ families: fams.sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0)) });
+  const { locale } = await getT('customer');
+  const display = locale.startsWith('en') ? undefined : await familyDisplays(me.admin, fams, locale);
+  return NextResponse.json({ families: fams.sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0)), ...(display ? { display } : {}) });
 }
 export async function POST(req: NextRequest) {
   const me = await getSessionCustomer(); if ('denied' in me) return me.denied;

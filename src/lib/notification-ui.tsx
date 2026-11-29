@@ -1,4 +1,5 @@
 import { formatDate } from '@/lib/format';
+import type { T } from '@/i18n/translate';
 import { Bell, Package, FileText, Truck, MessageSquare, CheckCircle, Sparkles, UserPlus, UserMinus, UserCog } from 'lucide-react';
 
 // Icon and colour for each kind of notification (used by the bell and the full page).
@@ -20,16 +21,17 @@ export const notificationIcon = (kind: string) => {
   }
 };
 
-export const timeAgo = (iso: string) => {
+/** "5 min ago" in the page's language (staff pages get English). */
+export const timeAgo = (iso: string, t: T, locale: string) => {
   const s = Math.max(1, Math.round((Date.now() - new Date(iso).getTime()) / 1000));
-  if (s < 60) return 'just now';
+  if (s < 60) return t('time.justNow');
   const m = Math.round(s / 60);
-  if (m < 60) return `${m} min ago`;
+  if (m < 60) return t('time.minAgo', { n: m });
   const h = Math.round(m / 60);
-  if (h < 24) return `${h} hr ago`;
+  if (h < 24) return t('time.hrAgo', { n: h });
   const d = Math.round(h / 24);
-  if (d < 7) return `${d} day${d === 1 ? '' : 's'} ago`;
-  return formatDate(iso);
+  if (d < 7) return t('time.daysAgo', { count: d });
+  return formatDate(iso, undefined, locale);
 };
 
 export const notificationsPath = (mode: 'admin' | 'client' | 'rep') =>

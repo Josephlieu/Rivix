@@ -3,12 +3,13 @@ import { getSessionCustomer } from '@/lib/session-customer';
 import { cartView, getDraft, isSubmitting } from '@/lib/quote-cart';
 import { readJson } from '@/lib/catalog-route';
 import { SPEC_LIMITS } from '@/lib/catalog-families';
+import { getT } from '@/i18n/server';
 
 // The signed-in customer's own quote cart (2026-11-26). Customers only (reps and admins get 403: carts are private until
 // submitted). GET: the lines. PATCH { note }: the cart note.
 export async function GET() {
   const me = await getSessionCustomer(); if ('denied' in me) return me.denied;
-  return NextResponse.json(await cartView(me.admin, me.customer.id));
+  return NextResponse.json(await cartView(me.admin, me.customer.id, (await getT('customer')).locale));
 }
 
 export async function PATCH(req: NextRequest) {
@@ -24,5 +25,5 @@ export async function PATCH(req: NextRequest) {
   if (isSubmitting(draft)) return NextResponse.json({ error: 'Your quote cart is being submitted. Wait a moment, then try again.' }, { status: 409 });
   const { error } = await me.admin.from('quote_drafts').update({ note: note || null }).eq('id', draft.id).eq('customer_id', me.customer.id);
   if (error) return NextResponse.json({ error: 'Could not save the note.' }, { status: 500 });
-  return NextResponse.json(await cartView(me.admin, me.customer.id));
+  return NextResponse.json(await cartView(me.admin, me.customer.id, (await getT('customer')).locale));
 }

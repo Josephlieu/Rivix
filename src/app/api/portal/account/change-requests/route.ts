@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { customerLocale } from '@/lib/recipient-locale';
 import { getSessionCustomer } from '@/lib/session-customer';
 import { checkField, isRequestField, FIELD_LABELS, type RequestField } from '@/lib/account-fields';
 import { adminUsers, notifyUsers } from '@/lib/notify';
@@ -79,7 +80,7 @@ export async function POST(req: NextRequest) {
   let oldAddressNotice: 'sent' | 'dry_run' | 'failed' | undefined;
   const loginChange = wanted.find((w) => w.field === 'login_email');
   if (loginChange) {
-    const r = await sendEmail(loginEmailChangeEmail({ oldEmail: loginEmail, newEmail: loginChange.newValue, company: c.company_name, stage: 'requested' }));
+    const r = await sendEmail(loginEmailChangeEmail({ oldEmail: loginEmail, newEmail: loginChange.newValue, company: c.company_name, stage: 'requested', locale: await customerLocale(admin, c.user_id) }));
     oldAddressNotice = r.ok ? (r.dryRun ? 'dry_run' : 'sent') : 'failed';
     if (!r.ok) {
       console.error('login email change notice failed:', r.error);

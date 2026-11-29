@@ -3,8 +3,10 @@
 import { useEffect, useState } from 'react';
 import { Package, ShieldCheck, FileText, Download, Loader2 } from 'lucide-react';
 import { getMyProductSpecs, ProductSpecData } from '@/lib/storage';
+import { useT, useErrorText } from '@/i18n/client';
 
 export default function ProductSpecsPage() {
+  const t = useT(), errText = useErrorText();
   const [specs, setSpecs] = useState<ProductSpecData[]>([]);
   const [loading, setLoading] = useState(true);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
@@ -24,7 +26,7 @@ export default function ProductSpecsPage() {
       const res = await fetch(`/api/portal/product-specs/${spec.id}/file`);
       const data = await res.json();
       if (!res.ok || !data.url) {
-        alert(data.error || 'Could not open this file. Please try again.');
+        alert(errText(data.error, t('portal.specs.couldNotOpen')));
         return;
       }
       window.open(data.url, '_blank');
@@ -36,8 +38,8 @@ export default function ProductSpecsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Product Specifications</h1>
-        <p className="text-slate-500">Technical files for your specific contracted products, managed by RIVIX.</p>
+        <h1 className="text-2xl font-bold text-slate-900">{t('portal.specs.title')}</h1>
+        <p className="text-slate-500">{t('portal.specs.subtitle')}</p>
       </div>
 
       {loading ? (
@@ -49,9 +51,9 @@ export default function ProductSpecsPage() {
           <div className="mx-auto w-14 h-14 rounded-full bg-slate-50 flex items-center justify-center text-slate-300 mb-4">
             <Package size={28} />
           </div>
-          <p className="font-bold text-slate-900">No product specs yet</p>
+          <p className="font-bold text-slate-900">{t('portal.specs.none')}</p>
           <p className="text-sm text-slate-500 mt-1 max-w-sm mx-auto">
-            Your RIVIX representative will upload technical specifications here once your contracted products are set up.
+            {t('portal.specs.noneHint')}
           </p>
         </div>
       ) : (
@@ -64,9 +66,9 @@ export default function ProductSpecsPage() {
               <div className="flex-1 p-5 sm:p-10">
                 <div className="mb-8 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                   <div>
-                    <h3 className="text-2xl font-bold text-slate-900">{spec.product_name}</h3>
+                    <h3 translate="no" className="text-2xl font-bold text-slate-900">{spec.product_name}</h3>
                     {spec.safety_standard && (
-                      <p className="text-sm font-bold text-rivix uppercase tracking-widest">{spec.safety_standard}</p>
+                      <p translate="no" className="text-sm font-bold text-rivix uppercase tracking-widest">{spec.safety_standard}</p>
                     )}
                   </div>
                   {spec.file_url && (
@@ -80,7 +82,7 @@ export default function ProductSpecsPage() {
                       ) : (
                         <Download size={14} />
                       )}
-                      {spec.file_label || 'Download File'}
+                      {spec.file_label ? <span translate="no">{spec.file_label}</span> : t('portal.specs.download')}
                     </button>
                   )}
                 </div>
@@ -90,26 +92,26 @@ export default function ProductSpecsPage() {
                     <div className="space-y-1">
                       <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
                         <FileText size={12} />
-                        Core Fabric
+                        {t('portal.specs.fabric')}
                       </p>
-                      <p className="text-sm font-semibold text-slate-700">{spec.fabric}</p>
+                      <p translate="no" className="text-sm font-semibold text-slate-700">{spec.fabric}</p>
                     </div>
                   )}
                   {spec.safety_standard && (
                     <div className="space-y-1">
                       <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
                         <ShieldCheck size={12} />
-                        Safety Standard
+                        {t('portal.specs.standard')}
                       </p>
-                      <p className="text-sm font-semibold text-slate-700">{spec.safety_standard}</p>
+                      <p translate="no" className="text-sm font-semibold text-slate-700">{spec.safety_standard}</p>
                     </div>
                   )}
                 </div>
 
                 {spec.description && (
                   <div className="mt-10 p-6 bg-slate-50 rounded-2xl border border-slate-100">
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Notes</p>
-                    <p className="text-xs text-slate-500 leading-relaxed italic">{spec.description}</p>
+                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">{t('portal.specs.notes')}</p>
+                    <p translate="no" className="text-xs text-slate-500 leading-relaxed italic">{spec.description}</p>
                   </div>
                 )}
               </div>

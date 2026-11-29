@@ -1,6 +1,6 @@
 import { I18nProvider } from '@/i18n/client';
 import { effectiveLocale } from '@/i18n/config';
-import { messagesFor } from '@/i18n/dictionaries';
+import { clientMessagesFor } from '@/i18n/dictionaries';
 import { selectedLocale } from '@/i18n/server';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import Sidebar from '@/components/Sidebar';
@@ -35,7 +35,7 @@ export default async function RepLayout({ children }: { children: React.ReactNod
   const locale = effectiveLocale(selected, 'staff');
 
   return (
-    <I18nProvider selected={selected} locale={locale} messages={messagesFor(locale)}>
+    <I18nProvider selected={selected} locale={locale} messages={clientMessagesFor(locale)}>
     <div lang={locale} className="flex h-screen overflow-hidden bg-slate-50">
       <Sidebar mode="rep" />
       <div className="flex-1 flex flex-col h-full overflow-hidden w-full">

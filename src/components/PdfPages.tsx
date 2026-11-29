@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Loader2 } from 'lucide-react';
+import { useT } from '@/i18n/client';
 
 // Draws a PDF page by page onto canvases using Mozilla's PDF.js, so it looks the
 // same in every browser (including phones and embedded browsers that have no
@@ -10,6 +11,7 @@ import { Loader2 } from 'lucide-react';
 //   cp node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs public/
 export default function PdfPages({ blob, onFail }: { blob: Blob; onFail: () => void }) {
   const holder = useRef<HTMLDivElement>(null);
+  const t = useT();
   const [state, setState] = useState<{ loading: boolean; pages: number; done: number }>({ loading: true, pages: 0, done: 0 });
 
   useEffect(() => {
@@ -69,7 +71,7 @@ export default function PdfPages({ blob, onFail }: { blob: Blob; onFail: () => v
       )}
       <div ref={holder} />
       {!state.loading && state.pages > 1 && state.done < state.pages && (
-        <p className="text-center text-xs text-slate-400 pb-4">Loading page {state.done + 1} of {state.pages}…</p>
+        <p className="text-center text-xs text-slate-400 pb-4">{t('docs.loadingPage', { n: state.done + 1, total: state.pages })}</p>
       )}
     </div>
   );

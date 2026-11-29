@@ -1,4 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { customerT } from '@/lib/recipient-locale';
+import { statusLabel } from '@/i18n/labels';
+import { customerLocaleById } from '@/lib/recipient-locale';
 import { getAdminIdentity, requireAdmin } from '@/lib/require-admin';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { logForOrder } from '@/lib/rep-activity';
@@ -98,9 +101,10 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     if (ev) await admin.from('order_events').update({ created_by: who.email, note }).eq('id', ev.id);
 
     const parties = await customerParties(admin, current.customer_id);
+    const ct = await customerT(admin, parties.customerUserId);
     await notifyUsers(admin, [parties.customerUserId], {
       kind: 'stage_changed',
-      title: `Order ${current.batch_number} is now ${newStatus}`,
+      title: ct.t('notify.order.stage', { batch: current.batch_number, stage: statusLabel(ct.t, newStatus) }),
       body: note,
       link: `/portal/orders/${current.batch_number}`,
       order_id: id,
@@ -143,6 +147,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
       note: emailStage ? note : null,
       carrier: finalCarrier,
       tracking: finalTracking,
+      locale: await customerLocaleById(admin, current.customer_id), // the customer's saved language
     });
     const r = await sendEmail(mail);
     if (!r.ok) {

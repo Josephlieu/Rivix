@@ -3,6 +3,7 @@ import { notifyUsers } from '@/lib/notify';
 import { sendEmail } from '@/lib/email';
 import { repChangeEmails } from '@/lib/rep-change-emails';
 import { logRepActivity } from '@/lib/rep-activity';
+import { customerT } from '@/lib/recipient-locale';
 
 // Tells the people involved when a customer's sales rep changes. In the app: the new rep, the old rep and the customer.
 // By email: the customer, the new rep and the previous rep. Used by the Clients page (edit a customer) and by the admin "New order" form.
@@ -44,16 +45,17 @@ export async function announceRepChange(
       link: '/rep/customers',
     });
   }
+  const ct = await customerT(admin, c.customerUserId); // the customer's saved language; the reps' messages stay English
   await notifyUsers(admin, [c.customerUserId], {
     kind: 'rep_changed',
-    title: newRep ? `Your sales rep is now ${newRep.name}` : 'Your sales rep has changed',
-    body: newRep ? 'Contact details are in the sidebar.' : null,
+    title: newRep ? ct.t('notify.rep.now', { name: newRep.name }) : ct.t('notify.rep.changed'),
+    body: newRep ? ct.t('notify.rep.body') : null,
     link: '/portal',
   });
 
   // Email: the customer and the new rep.
   const { data: cust } = await admin.from('customers').select('contact_email, contact_phone').eq('id', c.customerId).maybeSingle();
-  const mails = repChangeEmails({ company, customerEmail: cust?.contact_email ?? null, customerPhone: cust?.contact_phone ?? null, newRep: newRep ?? null, oldRep: oldRep ?? null });
+  const mails = repChangeEmails({ company, customerEmail: cust?.contact_email ?? null, customerPhone: cust?.contact_phone ?? null, newRep: newRep ?? null, oldRep: oldRep ?? null, customerLocale: ct.locale });
   const results = await Promise.all([
     sendEmail(mails.customer).then((r) => ({ who: 'the customer', r })),
     mails.rep ? sendEmail(mails.rep).then((r) => ({ who: `the new rep (${newRep?.name})`, r })) : Promise.resolve(null),

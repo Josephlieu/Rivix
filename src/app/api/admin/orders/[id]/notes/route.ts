@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { customerT } from '@/lib/recipient-locale';
 import { getAdminIdentity } from '@/lib/require-admin';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { customerParties, notifyUsers } from '@/lib/notify';
@@ -31,9 +32,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   await logForOrder(admin, id, { kind: 'order_note', by: who.email, text: (o) => `Note on ${o.batch}${body?.customer_visible === false ? ' (internal)' : ''}: ${note.length > 120 ? note.slice(0, 120) + '…' : note}` });
   if (body?.customer_visible !== false) {
     const parties = await customerParties(admin, order.customer_id);
+    const ct = await customerT(admin, parties.customerUserId);
     await notifyUsers(admin, [parties.customerUserId], {
       kind: 'order_note',
-      title: `New update on order ${order.batch_number}`,
+      title: ct.t('notify.order.note', { batch: order.batch_number }),
       body: note,
       link: `/portal/orders/${order.batch_number}`,
       order_id: order.id,

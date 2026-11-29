@@ -1,6 +1,10 @@
 // The email sent to a customer when an admin moves their order to a new stage or adds shipping details.
-// A pure builder (it imports only the template), so it can be checked without sending anything.
+// A pure builder (it imports only the template and the messages), so it can be checked without sending anything.
+// French (2026-11-29): written in the customer's saved language (`locale`; English when not given). The stage is stored
+// in English and shown by its label; carrier, tracking number and the admin's note are kept as typed.
 import { renderEmailHtml } from './email-template';
+import { emailLang } from './email-i18n';
+import { statusLabel } from '../i18n/labels';
 
 const siteUrl = () => (process.env.NEXT_PUBLIC_SITE_URL || '').replace(/\/$/, '');
 
@@ -12,35 +16,38 @@ export function orderUpdateEmail(c: {
   note?: string | null;     // the admin's note on the stage change
   carrier?: string | null;  // shipping details, when they are set
   tracking?: string | null;
+  locale?: string | null;   // the customer's saved language
 }) {
+  const { t, lang, footer } = emailLang(c.locale);
   const base = siteUrl();
   const link = base ? `${base}/portal/orders/${encodeURIComponent(c.batch)}` : '';
-  const hello = c.company ? `Hello ${c.company},` : 'Hello,';
+  const hello = c.company ? t('email.hello', { name: c.company }) : t('email.helloPlain');
   const hasShipping = Boolean(c.carrier || c.tracking);
-  const subject = c.stage ? `Order ${c.batch} is now ${c.stage}` : `Shipping details for order ${c.batch}`;
-  const lead = c.stage
-    ? `Your RIVIX order ${c.batch} has moved to a new stage: ${c.stage}.`
-    : `Shipping details have been added to your RIVIX order ${c.batch}.`;
-  const shipLines = [c.carrier ? `Carrier: ${c.carrier}` : '', c.tracking ? `Tracking number: ${c.tracking}` : ''].filter(Boolean);
+  const stage = c.stage ? statusLabel(t, c.stage) : null;
+  const subject = stage ? t('email.order.subjectStage', { batch: c.batch, stage }) : t('email.order.subjectShipping', { batch: c.batch });
+  const lead = stage ? t('email.order.leadStage', { batch: c.batch, stage }) : t('email.order.leadShipping', { batch: c.batch });
+  const carrierLabel = t('email.order.carrier'), trackingLabel = t('email.order.tracking');
+  const shipLines = [c.carrier ? `${carrierLabel}: ${c.carrier}` : '', c.tracking ? `${trackingLabel}: ${c.tracking}` : ''].filter(Boolean);
 
   const text = [
     hello,
     lead,
-    c.note ? `Note from RIVIX:\n${c.note}` : '',
-    hasShipping ? `Shipping details:\n${shipLines.join('\n')}` : '',
-    link ? `See the order in your portal: ${link}` : 'You can see the order in your RIVIX portal.',
+    c.note ? `${t('email.order.noteFrom')}\n${c.note}` : '',
+    hasShipping ? `${t('email.order.shippingDetails')}:\n${shipLines.join('\n')}` : '',
+    link ? t('email.order.seeInPortal', { link }) : t('email.order.canSee'),
     'RIVIX',
   ].filter(Boolean).join('\n\n');
 
   const html = renderEmailHtml({
     preheader: lead,
-    title: c.stage ? `Order ${c.batch}: ${c.stage}` : `Order ${c.batch}: shipping details`,
-    paragraphs: [hello, lead, ...(c.note ? [`Note from RIVIX:\n${c.note}`] : [])],
+    title: stage ? t('email.order.titleStage', { batch: c.batch, stage }) : t('email.order.titleShipping', { batch: c.batch }),
+    paragraphs: [hello, lead, ...(c.note ? [`${t('email.order.noteFrom')}\n${c.note}`] : [])],
     card: hasShipping
-      ? { heading: 'Shipping details', name: `Order ${c.batch}`, lines: [{ label: 'Carrier', value: c.carrier || '' }, { label: 'Tracking number', value: c.tracking || '' }] }
+      ? { heading: t('email.order.shippingDetails'), name: t('email.order.cardName', { batch: c.batch }), lines: [{ label: carrierLabel, value: c.carrier || '' }, { label: trackingLabel, value: c.tracking || '' }] }
       : undefined,
-    button: link ? { label: 'View your order', url: link } : undefined,
-    closing: 'If you have any questions, just reply to this email.',
+    button: link ? { label: t('email.order.view'), url: link } : undefined,
+    closing: t('email.questions'),
+    lang, footer,
   });
 
   return { to: c.to ?? null, subject, text, html };

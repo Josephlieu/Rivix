@@ -63,7 +63,9 @@ const fr = RV.checkLocale('fr-CA', review('fr-CA')), zh = RV.checkLocale('zh-CN'
 ok('French: every key of the customer-side namespaces, the same {placeholders} and plural blocks, none empty, none unknown, each with a review entry', !fr.missing.length && !fr.placeholderMismatch.length && !fr.empty.length && !fr.unknown.length && !fr.noReview.length, JSON.stringify({ ...fr, needsReview: fr.needsReview.length, protectedUnreviewed: fr.protectedUnreviewed.length }));
 ok('简体中文: the switcher complete, with review entries; US English: only valid overrides', !zh.missing.length && !zh.noReview.length && !zh.unknown.length && !us.unknown.length && !us.placeholderMismatch.length);
 ok('AI-drafted translations start as "needs review" (by "AI draft")', Object.values(review('fr-CA').keys).every((k) => k.status === 'needs_review' && /AI draft/.test(k.by)));
-ok('the launch gate blocks the French certification wording until a fluent speaker reviewed it (today: 4 keys)', fr.protectedUnreviewed.length === 4 && fr.protectedUnreviewed.every((k) => k.startsWith('certification.')));
+// 2026-11-29 (approved): 4 certification keys -> 31 keys (certification, privacy and terms), from A2.
+const gatedGroups = ['certification.', 'privacy.', 'terms.'];
+ok('the launch gate blocks the French certification, privacy and terms wording until a fluent speaker reviewed it (today: 31 keys)', fr.protectedUnreviewed.length === 31 && fr.protectedUnreviewed.every((k) => gatedGroups.some((g) => k.startsWith(g))) && gatedGroups.every((g) => fr.protectedUnreviewed.some((k) => k.startsWith(g))), `${fr.protectedUnreviewed.length}`);
 const fixture = { keys: Object.fromEntries(Object.keys(D.flatten(D.DICTS['fr-CA'])).map((k) => [k, { status: 'reviewed', by: 'Marie Tremblay (fluent, test fixture)', date: '2026-11-27' }])) };
 ok('  …and passes once each protected key is reviewed by a named person with a date', RV.checkLocale('fr-CA', fixture).protectedUnreviewed.length === 0 && RV.checkLocale('fr-CA', fixture).badReview.length === 0);
 const aiReviewed = { keys: { ...fixture.keys, 'certification.homeCertsTitle': { status: 'reviewed', by: 'AI draft (Claude)', date: '2026-11-27' } } };
@@ -89,7 +91,11 @@ const clientFiles = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMa
 const bundled = clientFiles('src').filter((f) => /i18n\/dictionaries|messages\/[a-zA-Z-]+\.json/.test(read(f)));
 const serverSrc = read('src/i18n/server.ts'), configSrc = read('src/i18n/config.ts');
 ok('the location is never logged or stored: no console call, no cookie or database write in the locale code', !/console\./.test(serverSrc + configSrc) && !/\.set\(|upsert|insert/.test(serverSrc + configSrc));
-ok('only the local test server turns the test header on (run-on-test-project.mjs sets RIVIX_TEST_GEO=1)', /RIVIX_TEST_GEO: '1'/.test(read('scripts/e2e/run-on-test-project.mjs')) && !(fs.existsSync('.env.local') && /RIVIX_TEST_GEO/.test(read('.env.local'))) && read('src/app/privacy/page.tsx').includes('approximate location'));
+// 2026-11-29 (approved): the privacy wording moved to the messages; read privacy.locationBody from the JSON files, and the
+// rendered /privacy page (en-CA and fr-CA) must show it (checked live below).
+const PRIVACY_LOCATION = Object.fromEntries(['en-CA', 'fr-CA'].map((l) => [l, JSON.parse(read(`src/i18n/messages/${l}.json`)).privacy?.locationBody ?? '']));
+const pageText = (h) => h.replace(/<[^>]*>/g, ' ').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+ok('only the local test server turns the test header on (run-on-test-project.mjs sets RIVIX_TEST_GEO=1)', /RIVIX_TEST_GEO: '1'/.test(read('scripts/e2e/run-on-test-project.mjs')) && !(fs.existsSync('.env.local') && /RIVIX_TEST_GEO/.test(read('.env.local'))) && PRIVACY_LOCATION['en-CA'].includes('approximate location') && read('src/app/privacy/page.tsx').includes("t('privacy.locationBody')"));
 ok('no browser file imports the dictionaries (each page gets only its own locale\'s messages)', bundled.length === 0, bundled.join(', '));
 const withSwitcher = ['src/app/portal/layout.tsx', 'src/app/rep/layout.tsx', 'src/app/admin/layout.tsx', 'src/app/login/page.tsx', 'src/app/forgot-password/page.tsx', 'src/app/reset-password/page.tsx', 'src/app/page.tsx', 'src/app/not-found.tsx', 'src/app/admin-login/page.tsx', 'src/app/admin-mfa/page.tsx', 'src/app/join/[token]/page.tsx', 'src/app/privacy/page.tsx', 'src/app/terms/page.tsx'];
 const noSwitcher = withSwitcher.filter((f) => !/LanguageSwitcher side=/.test(read(f)));
@@ -131,6 +137,10 @@ try {
   ok('the landing, forgot-password, reset-password and 404 pages are in French with QC·FR', others[0].html.includes('Portail des') && others[0].html.includes('Certificats de conformité') && others[1].html.includes('Envoyer le lien') && others[2].html.includes('NOUVEAU') && others[3].status === 404 && others[3].html.includes('Page introuvable'), others.map((o) => o.status).join(','));
   const pub = await Promise.all(['/admin-login', '/privacy', '/terms'].map((u) => page(u, { cookie: loc('fr-CA') })));
   ok('the admin sign-in, privacy and terms pages show the switcher too', pub.every((x) => x.status === 200 && /data-testid="language-switcher"/.test(x.html)));
+  for (const l of ['en-CA', 'fr-CA']) {
+    const pv = await page('/privacy', { cookie: loc(l) });
+    ok(`/privacy in ${l} shows privacy.locationBody (the language and approximate location section)`, pv.status === 200 && htmlLang(pv.html) === l && PRIVACY_LOCATION[l].length > 100 && pageText(pv.html).includes(PRIVACY_LOCATION[l].replace(/\s+/g, ' ')), `${pv.status} ${htmlLang(pv.html)}`);
+  }
 
   // Starting language by location (the local test server stands in for Vercel's headers with x-rivix-test-geo).
   const geo = async (url, place, extra = {}) => page(url, { ...extra, ...(place ? { geo: place } : {}) });
