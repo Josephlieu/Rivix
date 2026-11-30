@@ -13,7 +13,7 @@ export const REQUIRED_NAMESPACES: Partial<Record<Locale, string[]>> = {
   // A2 (2026-11-29): the whole customer side, its emails and notifications, privacy and terms.
   'fr-CA': ['common', 'switcher', 'staff', 'home', 'certification', 'login', 'forgot', 'reset', 'notFound',
     'nav', 'portal', 'catalog', 'categories', 'orderStatus', 'docType', 'docs', 'notifications', 'time', 'sizes', 'account', 'errors', 'email', 'notify', 'privacy', 'terms'],
-  'zh-CN': ['switcher', 'supplier', 'nda'],
+  'zh-CN': ['switcher', 'supplier', 'nda', 'supplierEmail'], // supplierEmail (2026-11-30): emails to supplier logins (server only)
 };
 export type ReviewFile = { keys: Record<string, { status: 'needs_review' | 'reviewed'; by: string; date: string }> };
 

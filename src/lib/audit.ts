@@ -84,6 +84,7 @@ export const AUDIT_ACTIONS = {
   'supplier_user.suspend': 'Supplier login suspended',
   'supplier_user.reactivate': 'Supplier login reactivated',
   'supplier_user.delete': 'Pending supplier login deleted',
+  'supplier_user.mfa_reset': 'Supplier login two-step sign-in reset (reason in the note)',
   'nda.create': 'NDA version drafted',
   'nda.edit': 'NDA draft edited',
   'nda.delete': 'NDA draft deleted',

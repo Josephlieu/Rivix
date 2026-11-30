@@ -1,10 +1,12 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
 import { api, btn, btnGhost, card, input, label, ErrorText } from '../ui';
+import ResetTwoStep, { type ResetTarget } from './ResetTwoStep';
 
 // Supplier Hub access (2026-11-27, admin only). Invitations: a single-use link (valid 7 days) for one supplier and one
 // email; the link is shown ONCE here and emailed. Logins: a new login waits for approval; approved logins are suspended,
-// never deleted (only a pending one can be deleted). Every supplier login must use two-step sign-in.
+// never deleted (only a pending one can be deleted). Every supplier login must use two-step sign-in. "Reset two-step"
+// (2026-11-30): for a supplier who lost their authenticator, after confirming who they are outside the portal.
 type Invite = { id: string; email: string; state: string; expires_at: string; created_by_email: string; created_at: string; supplier: { code: string; name: string } | null };
 type User = { user_id: string; email: string | null; twoStep: boolean; status: string; approved_by_email: string | null; approved_at: string | null; created_at: string; supplier: { code: string; name: string } | null };
 type Supplier = { id: string; code: string; name: string; active: boolean };
@@ -17,6 +19,8 @@ export default function SupplierAccessPage() {
   const [link, setLink] = useState<{ link: string; email: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [resetting, setResetting] = useState<ResetTarget | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const load = useCallback(() => {
     api<{ invites: Invite[] }>('/api/admin/supplier-invites').then((r) => r.ok ? setInvites(r.data.invites) : setError(r.error));
     api<{ users: User[] }>('/api/admin/supplier-users').then((r) => r.ok ? setUsers(r.data.users) : setError(r.error));
@@ -50,6 +54,7 @@ export default function SupplierAccessPage() {
         )}
       </div>
       <ErrorText error={error} />
+      {notice && <p className="text-sm font-semibold text-emerald-700" data-testid="reset-notice">{notice}</p>}
       <div className={card}>
         <h2 className="font-bold text-slate-900">Supplier logins</h2>
         <table className="w-full text-sm">
@@ -67,12 +72,14 @@ export default function SupplierAccessPage() {
                   {u.status === 'pending' && <><button className={btnGhost} onClick={() => act(`/api/admin/supplier-users/${u.user_id}`, 'PATCH', { action: 'approve' })}>Approve</button><button className={btnGhost} onClick={() => act(`/api/admin/supplier-users/${u.user_id}`, 'DELETE', undefined, 'Delete this pending login?')}>Delete</button></>}
                   {u.status === 'approved' && <button className={btnGhost} onClick={() => act(`/api/admin/supplier-users/${u.user_id}`, 'PATCH', { action: 'suspend' }, 'Suspend this login? They lose access at once.')}>Suspend</button>}
                   {u.status === 'suspended' && <button className={btnGhost} onClick={() => act(`/api/admin/supplier-users/${u.user_id}`, 'PATCH', { action: 'reactivate' })}>Reactivate</button>}
+                  {u.twoStep && u.status !== 'pending' && <button className={btnGhost} onClick={() => { setNotice(null); setResetting(u); }}>Reset two-step</button>}
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+      <ResetTwoStep key={resetting?.user_id ?? 'none'} target={resetting} onClose={() => setResetting(null)} onDone={(n, w) => { setResetting(null); setNotice(n); setError(w ?? null); load(); }} />
       <div className={card}>
         <h2 className="font-bold text-slate-900">Invitations</h2>
         <table className="w-full text-sm">

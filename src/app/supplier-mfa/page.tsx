@@ -5,16 +5,20 @@ import Image from 'next/image';
 import { Loader2, ShieldCheck, KeyRound, LogOut } from 'lucide-react';
 import { supabaseBrowser as supabase } from '@/lib/supabase-browser';
 import { isSupplierUser } from '@/lib/admin-auth';
-import { useT } from '@/i18n/client';
+import { useLocale, useT } from '@/i18n/client';
 import { CornerLanguageSwitcher } from '@/components/LanguageSwitcher';
 import { fullLoad } from '@/components/supplier/ui';
 
 // Supplier two-step sign-in (2026-11-27): required for every supplier login. First time: set up an authenticator app
 // (Microsoft Authenticator, Authy or any TOTP app; Google Authenticator may not be installable in China). Then the 6-digit
 // code. The server checks the level (aal2) on every supplier page and API.
+// After an admin reset it (2026-11-30): the set-up screen says when RIVIX reset it (app_metadata.mfa_reset_at, which only
+// the server can write), so the supplier knows why they are setting it up again.
 type Mode = { kind: 'loading' } | { kind: 'setup'; factorId: string; qr: string; secret: string } | { kind: 'verify'; factorId: string };
 export default function SupplierMfaPage() {
   const t = useT();
+  const locale = useLocale();
+  const [resetAt, setResetAt] = useState<string | null>(null);
   const [mode, setMode] = useState<Mode>({ kind: 'loading' });
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
@@ -32,6 +36,8 @@ export default function SupplierMfaPage() {
       for (const f of factors?.all || []) if (f.factor_type === 'totp' && f.status !== 'verified') await supabase.auth.mfa.unenroll({ factorId: f.id });
       const { data: en, error: enErr } = await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName: `RIVIX supplier ${new Date().toISOString().slice(0, 10)}` });
       if (enErr || !en) { setError(enErr?.message || t('supplier.errors.failed')); return; }
+      const at = typeof user.app_metadata?.mfa_reset_at === 'string' ? user.app_metadata.mfa_reset_at : null;
+      setResetAt(at && !Number.isNaN(Date.parse(at)) ? at : null);
       setMode({ kind: 'setup', factorId: en.id, qr: en.totp.qr_code, secret: en.totp.secret });
     })();
   }, [t]);
@@ -48,6 +54,7 @@ export default function SupplierMfaPage() {
           {mode.kind === 'loading' && !error && <p className="text-sm text-slate-400 flex items-center gap-2"><Loader2 className="animate-spin" size={16} />{t('supplier.loading')}</p>}
           {mode.kind === 'setup' && (
             <div className="space-y-3 text-sm text-slate-600">
+              {resetAt && <p className="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2" data-testid="mfa-reset-notice">{t('supplier.mfa.resetNotice', { date: new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(resetAt)) })}</p>}
               <p>{t('supplier.mfa.apps')}</p>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <div className="flex justify-center"><img src={mode.qr} alt="" width={180} height={180} className="rounded-xl border border-slate-100 bg-white p-2" /></div>

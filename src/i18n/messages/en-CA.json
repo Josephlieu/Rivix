@@ -118,7 +118,8 @@
       "finish": "Finish set-up",
       "verify": "Verify",
       "wrongCode": "That code is not right or has expired. Enter the current code from the app.",
-      "lost": "Lost your phone or the app? Ask RIVIX to reset your two-step sign-in."
+      "lost": "Lost your phone or the app? Ask RIVIX to reset your two-step sign-in.",
+      "resetNotice": "RIVIX reset your two-step sign-in on {date}. Set it up again below with your authenticator app. If you did not ask for this, contact your usual RIVIX contact by phone."
     },
     "gate": {
       "awaiting_approval": "RIVIX has not approved your login yet. You will see RFQs once it is approved.",
@@ -830,6 +831,16 @@
       "now": "Your sales rep is now {name}",
       "changed": "Your sales rep has changed",
       "body": "Contact details are in the sidebar."
+    }
+  },
+  "supplierEmail": {
+    "mfaReset": {
+      "subject": "Your RIVIX Supplier Hub two-step sign-in was reset",
+      "title": "Your two-step sign-in was reset",
+      "lead": "RIVIX reset the two-step sign-in of your RIVIX Supplier Hub login on {date}.",
+      "next": "You have been signed out everywhere. The next time you sign in, you will be asked to set up your authenticator app again.",
+      "warn": "If you did not ask for this, contact your usual RIVIX contact by phone. RIVIX will never ask you for a code or a password.",
+      "noReply": "This email is a notice only. There is nothing to click and nothing to reply."
     }
   }
 }

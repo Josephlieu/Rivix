@@ -10,6 +10,9 @@ export const RATE_LIMITS = {
   loginEmail: { failures: 5, minutes: 15 },     // wrong passwords, per email
   loginIp: { failures: 20, minutes: 15 },       // wrong passwords, per caller (IP)
   inviteCreate: { count: 20, minutes: 60 },     // invites an admin may create
+  // Two-step resets of supplier logins (2026-11-30, approved), counted from the audit log (supplier_user.mfa_reset rows):
+  mfaResetAdmin: { count: 5, minutes: 60 },     // resets one admin may do
+  mfaResetLogin: { count: 3, minutes: 1440 },   // resets of one supplier login, by any admin
 } as const;
 export const INCOTERMS = ['EXW', 'FCA', 'FAS', 'FOB', 'CFR', 'CIF', 'CPT', 'CIP', 'DAP', 'DPU', 'DDP'] as const;
 export const PRICE_UNITS = ['piece', 'pair', 'carton'] as const;

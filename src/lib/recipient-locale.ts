@@ -23,3 +23,9 @@ export async function customerLocaleById(admin: SupabaseClient, customerId: stri
   const { data } = await admin.from('customers').select('user_id').eq('id', customerId).maybeSingle();
   return customerLocale(admin, data?.user_id as string | null | undefined);
 }
+/** The saved language of a supplier login (2026-11-30): English or Simplified Chinese, the way the supplier side offers it. */
+export async function supplierLocale(admin: SupabaseClient, userId: string | null | undefined): Promise<Locale> {
+  if (!userId) return 'en-CA';
+  const { data } = await admin.from('user_preferences').select('locale').eq('user_id', userId).maybeSingle();
+  return effectiveLocale(isLocale(data?.locale) ? data.locale : null, 'supplier');
+}

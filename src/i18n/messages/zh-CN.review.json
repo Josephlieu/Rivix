@@ -745,6 +745,41 @@
       "status": "needs_review",
       "by": "AI draft (Claude)",
       "date": "2026-11-27"
+    },
+    "supplier.mfa.resetNotice": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-30"
+    },
+    "supplierEmail.mfaReset.subject": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-30"
+    },
+    "supplierEmail.mfaReset.title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-30"
+    },
+    "supplierEmail.mfaReset.lead": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-30"
+    },
+    "supplierEmail.mfaReset.next": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-30"
+    },
+    "supplierEmail.mfaReset.warn": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-30"
+    },
+    "supplierEmail.mfaReset.noReply": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-30"
     }
   }
 }
