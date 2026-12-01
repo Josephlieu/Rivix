@@ -2775,6 +2775,11 @@
       "status": "needs_review",
       "by": "AI draft (Claude)",
       "date": "2026-11-29"
+    },
+    "privacy.ndaRecords": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-30"
     }
   }
 }

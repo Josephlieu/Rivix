@@ -165,7 +165,8 @@
       "file_empty": "请选择文件。",
       "document_type_required": "请选择文件类型。",
       "nda_not_current": "这不是当前的协议。请刷新页面。",
-      "failed": "出错了，请重试。"
+      "failed": "出错了，请重试。",
+      "nda_form": "请填写两个名称并勾选两个方框，然后重试。"
     }
   },
   "nda": {
@@ -177,7 +178,17 @@
     "language": "显示的语言",
     "accept": "我已阅读并接受本协议",
     "accepted": "您已于 {date} 接受此版本。",
-    "mustAccept": "您必须先接受当前协议，才能查看任何询价。"
+    "mustAccept": "您必须先接受当前协议，才能查看任何询价。",
+    "companyName": "公司注册名称",
+    "representative": "授权代表（法定全名）",
+    "agreeTick": "我已阅读并同意《供应商协议》",
+    "authorityTick": "我确认我有权代表并约束我所代表的公司",
+    "acceptButton": "我接受",
+    "fillAll": "请填写两个名称并勾选两个方框后再接受。",
+    "englishGoverns": "本协议以英文版本为准。以下为英文原文。",
+    "fingerprint": "文本指纹（SHA-256）：{hash}",
+    "downloads": "您已签署的副本",
+    "downloadVersion": "版本 {version}，接受于 {date}（PDF）"
   },
   "supplierEmail": {
     "mfaReset": {

@@ -240,7 +240,8 @@
       "file_empty": "Choose a file.",
       "document_type_required": "Choose the document type.",
       "nda_not_current": "This is not the current agreement. Reload the page.",
-      "failed": "Something went wrong. Please try again."
+      "failed": "Something went wrong. Please try again.",
+      "nda_form": "Fill in both names and tick both boxes, then try again."
     }
   },
   "nda": {
@@ -252,7 +253,17 @@
     "language": "Language shown",
     "accept": "I have read and accept this agreement",
     "accepted": "You accepted this version on {date}.",
-    "mustAccept": "You must accept the current agreement before you can see any RFQ."
+    "mustAccept": "You must accept the current agreement before you can see any RFQ.",
+    "companyName": "Registered company name",
+    "representative": "Authorized representative (full legal name)",
+    "agreeTick": "I have read and agree to the Supplier Agreement",
+    "authorityTick": "I confirm that I am authorized to bind the company I represent",
+    "acceptButton": "I Accept",
+    "fillAll": "Fill in both names and tick both boxes to accept.",
+    "englishGoverns": "The English version of this agreement governs.",
+    "fingerprint": "Text fingerprint (SHA-256): {hash}",
+    "downloads": "Your signed copies",
+    "downloadVersion": "Version {version}, accepted {date} (PDF)"
   },
   "docs": {
     "expired": "Expired",
@@ -720,6 +731,7 @@
     "title": "Privacy Policy",
     "s1Title": "1. Information We Collect",
     "s1Body": "RIVIX collects information necessary to provide our compliance and tracking services. This includes business contact information, order details, and account authentication data (email address and a securely hashed password).",
+    "ndaRecords": "Supplier agreement acceptance records include the name, email, IP address, date and agreement version, and are kept as evidence of the agreement.",
     "locationTitle": "Language and approximate location",
     "locationBody": "The first time you open the portal, before you choose a language, we may use the approximate location (country and province only) that our hosting provider, Vercel, derives from your connection to pick the language the page opens in: French in Quebec on the customer portal, and Simplified Chinese in China on the supplier portal. This location is used only for that choice, at that moment. It is never stored, logged, or used for anything else. Your own choice in the language menu always takes precedence and is remembered.",
     "s2Title": "2. How We Use Your Data",

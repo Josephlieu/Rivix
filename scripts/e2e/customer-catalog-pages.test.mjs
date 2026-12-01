@@ -79,11 +79,14 @@ try {
     if (m.method === 'Page.javascriptDialogOpening') { dialogs.push(m.params.message); cdp.send('Page.handleJavaScriptDialog', { accept: false }); }
   });
   await cdp.send('Network.enable'); await cdp.send('Runtime.enable'); await cdp.send('Page.enable');
-  const visit = async (who, url, expectPath, check) => {
+  // `loaded` (2026-11-30): for pages that fill in after the first paint, wait (up to 15 s more) until the page no longer
+  // shows "Loading…" before reading it. What each check asserts is unchanged.
+  const visit = async (who, url, expectPath, check, loaded = false) => {
     await cdp.send('Page.navigate', { url: 'about:blank' }); await sleep(300);
     failed = []; errors = []; refused = []; dialogs = []; outside = [];
     await cdp.send('Page.navigate', { url: BASE + url });
     await sleep(3500);
+    if (loaded) for (let i = 0; i < 60 && (await cdp.eval("document.body.innerText.includes('Loading…')")); i++) await sleep(250);
     const landed = await cdp.eval('location.pathname');
     const dom = await cdp.eval(`(() => ({
       text: document.body.innerText,
@@ -104,7 +107,7 @@ try {
   const literal = (d) => d.text.includes('<script>alert(1)</script>') && d.text.includes('<img src=x onerror=alert(2)>');
 
   await login(jars.customer);
-  await visit('customer', '/portal/browse', '/portal/browse', ['the family is listed, "Price on quote"', (d) => d.text.includes('ZZ CPG Coverall') && d.text.includes('Price on quote')]);
+  await visit('customer', '/portal/browse', '/portal/browse', ['the family is listed, "Price on quote"', (d) => d.text.includes('ZZ CPG Coverall') && d.text.includes('Price on quote')], true);
   await visit('customer', `/portal/browse/${fam.id}`, `/portal/browse/${fam.id}`, ['the family page, "Ask your rep about certification", the spec form', (d) => d.text.includes('Ask your rep about certification') && d.text.includes('How many do you need?')]);
   await visit('customer', '/portal/quote', '/portal/quote', ['the cart shows the hostile spec as plain text, the note in the textarea', (d) => literal(d) && d.textareas.includes('<script>alert(1)</script>')]);
   await visit('customer', '/portal/saved', '/portal/saved', ['the saved family', (d) => d.text.includes('ZZ CPG Coverall')]);

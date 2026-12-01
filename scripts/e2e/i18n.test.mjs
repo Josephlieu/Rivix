@@ -64,8 +64,9 @@ ok('French: every key of the customer-side namespaces, the same {placeholders} a
 ok('简体中文: the switcher complete, with review entries; US English: only valid overrides', !zh.missing.length && !zh.noReview.length && !zh.unknown.length && !us.unknown.length && !us.placeholderMismatch.length);
 ok('AI-drafted translations start as "needs review" (by "AI draft")', Object.values(review('fr-CA').keys).every((k) => k.status === 'needs_review' && /AI draft/.test(k.by)));
 // 2026-11-29 (approved): 4 certification keys -> 31 keys (certification, privacy and terms), from A2.
+// 2026-11-30 (approved): 31 -> 32 keys (+ privacy.ndaRecords, the supplier NDA acceptance records line).
 const gatedGroups = ['certification.', 'privacy.', 'terms.'];
-ok('the launch gate blocks the French certification, privacy and terms wording until a fluent speaker reviewed it (today: 31 keys)', fr.protectedUnreviewed.length === 31 && fr.protectedUnreviewed.every((k) => gatedGroups.some((g) => k.startsWith(g))) && gatedGroups.every((g) => fr.protectedUnreviewed.some((k) => k.startsWith(g))), `${fr.protectedUnreviewed.length}`);
+ok('the launch gate blocks the French certification, privacy and terms wording until a fluent speaker reviewed it (today: 32 keys)', fr.protectedUnreviewed.length === 32 && fr.protectedUnreviewed.every((k) => gatedGroups.some((g) => k.startsWith(g))) && gatedGroups.every((g) => fr.protectedUnreviewed.some((k) => k.startsWith(g))), `${fr.protectedUnreviewed.length}`);
 const fixture = { keys: Object.fromEntries(Object.keys(D.flatten(D.DICTS['fr-CA'])).map((k) => [k, { status: 'reviewed', by: 'Marie Tremblay (fluent, test fixture)', date: '2026-11-27' }])) };
 ok('  …and passes once each protected key is reviewed by a named person with a date', RV.checkLocale('fr-CA', fixture).protectedUnreviewed.length === 0 && RV.checkLocale('fr-CA', fixture).badReview.length === 0);
 const aiReviewed = { keys: { ...fixture.keys, 'certification.homeCertsTitle': { status: 'reviewed', by: 'AI draft (Claude)', date: '2026-11-27' } } };

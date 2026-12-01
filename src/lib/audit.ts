@@ -90,6 +90,7 @@ export const AUDIT_ACTIONS = {
   'nda.delete': 'NDA draft deleted',
   'nda.publish': 'NDA version published',
   'nda.accept': 'NDA accepted by a supplier',
+  'nda.export': 'Supplier NDA acceptance records exported (CSV)',
   'rfq.create': 'RFQ created',
   'rfq.edit': 'RFQ edited',
   'rfq.text_check': 'RFQ text checked (no customer details)',

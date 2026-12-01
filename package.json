@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 10001",
-    "build": "next build",
+    "build": "node scripts/check-pinned-assets.mjs && next build",
     "start": "next start",
     "lint": "eslint src",
     "test:e2e": "node scripts/e2e/run-all.mjs",

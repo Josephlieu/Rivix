@@ -545,6 +545,7 @@
     "title": "Politique de confidentialité",
     "s1Title": "1. Renseignements que nous recueillons",
     "s1Body": "RIVIX recueille les renseignements nécessaires pour fournir ses services de conformité et de suivi, notamment les coordonnées d’affaires, les détails des commandes et les données d’authentification du compte (adresse courriel et mot de passe haché de façon sécurisée).",
+    "ndaRecords": "Les registres d’acceptation de l’entente fournisseur comprennent le nom, l’adresse courriel, l’adresse IP, la date et la version de l’entente, et sont conservés comme preuve de l’entente.",
     "locationTitle": "Langue et emplacement approximatif",
     "locationBody": "La première fois que vous ouvrez le portail, avant que vous choisissiez une langue, nous pouvons utiliser l’emplacement approximatif (pays et province seulement) que notre hébergeur, Vercel, déduit de votre connexion pour choisir la langue d’affichage de la page : le français au Québec sur le portail client et le chinois simplifié en Chine sur le portail fournisseur. Cet emplacement sert uniquement à ce choix, à ce moment-là. Il n’est jamais conservé, journalisé ni utilisé à d’autres fins. Le choix que vous faites dans le menu des langues a toujours priorité et est mémorisé.",
     "s2Title": "2. Utilisation de vos données",

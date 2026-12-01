@@ -2,11 +2,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, btn, btnGhost, card, input, label, ErrorText } from '../ui';
 import ResetTwoStep, { type ResetTarget } from './ResetTwoStep';
+import NdaAcceptances from './NdaAcceptances';
 
 // Supplier Hub access (2026-11-27, admin only). Invitations: a single-use link (valid 7 days) for one supplier and one
 // email; the link is shown ONCE here and emailed. Logins: a new login waits for approval; approved logins are suspended,
 // never deleted (only a pending one can be deleted). Every supplier login must use two-step sign-in. "Reset two-step"
 // (2026-11-30): for a supplier who lost their authenticator, after confirming who they are outside the portal.
+// NDA acceptances (2026-11-30): every acceptance with a flag when the typed company name differs; PDF and CSV export.
 type Invite = { id: string; email: string; state: string; expires_at: string; created_by_email: string; created_at: string; supplier: { code: string; name: string } | null };
 type User = { user_id: string; email: string | null; twoStep: boolean; status: string; approved_by_email: string | null; approved_at: string | null; created_at: string; supplier: { code: string; name: string } | null };
 type Supplier = { id: string; code: string; name: string; active: boolean };
@@ -80,6 +82,7 @@ export default function SupplierAccessPage() {
         </table>
       </div>
       <ResetTwoStep key={resetting?.user_id ?? 'none'} target={resetting} onClose={() => setResetting(null)} onDone={(n, w) => { setResetting(null); setNotice(n); setError(w ?? null); load(); }} />
+      <NdaAcceptances />
       <div className={card}>
         <h2 className="font-bold text-slate-900">Invitations</h2>
         <table className="w-full text-sm">

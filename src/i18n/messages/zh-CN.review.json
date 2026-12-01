@@ -780,6 +780,61 @@
       "status": "needs_review",
       "by": "AI draft (Claude)",
       "date": "2026-11-30"
+    },
+    "nda.companyName": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-30"
+    },
+    "nda.representative": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-30"
+    },
+    "nda.agreeTick": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-30"
+    },
+    "nda.authorityTick": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-30"
+    },
+    "nda.acceptButton": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-30"
+    },
+    "nda.fillAll": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-30"
+    },
+    "nda.englishGoverns": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-30"
+    },
+    "nda.fingerprint": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-30"
+    },
+    "nda.downloads": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-30"
+    },
+    "nda.downloadVersion": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-30"
+    },
+    "supplier.errors.nda_form": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-11-30"
     }
   }
 }

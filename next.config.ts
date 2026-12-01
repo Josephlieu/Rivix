@@ -10,6 +10,9 @@ const nextConfig: any = {
   outputFileTracingIncludes: {
     '/api/replications/*': ['./public/logo.png'],
     '/api/replications/*/revisions/*/pdf': ['./public/logo.png'],
+    // 2026-11-30: the supplier NDA signed-copy PDF and its pinned font (checked by SHA-256 before use).
+    '/api/supplier/nda/pdf': ['./src/assets/fonts/NotoSansSC-Regular.otf', './src/assets/fonts/pinned.json', './src/assets/fonts/NotoSansSC-OFL.txt'],
+    '/api/admin/nda-acceptances/*/pdf': ['./src/assets/fonts/NotoSansSC-Regular.otf', './src/assets/fonts/pinned.json', './src/assets/fonts/NotoSansSC-OFL.txt'],
   },
 };
 

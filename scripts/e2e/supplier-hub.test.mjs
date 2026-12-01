@@ -211,7 +211,7 @@ try {
   ok('NDA: the supplier sees both languages, which governs, and the placeholder flag', nda1.j.version === ver && nda1.j.texts?.length === 2 && nda1.j.texts.find((x) => x.language === 'en-CA')?.governs === true && nda1.j.texts.every((x) => x.isPlaceholder));
   ok('NDA: an old or unknown version id is refused', (await call('POST', '/api/supplier/nda/accept', S1.cookie, { nda_version_id: '00000000-0000-4000-8000-000000000000' })).j.code === 'nda_not_current');
   const zhText = nda1.j.texts.find((x) => x.language === 'zh-CN');
-  const accept = await call('POST', '/api/supplier/nda/accept', S1.cookie, { nda_version_id: zhText.id });
+  const accept = await call('POST', '/api/supplier/nda/accept', S1.cookie, { nda_version_id: zhText.id, company_name: 'ZZ SH Test Supplier', representative_name: 'ZZ Test Representative', agreed: true, authority_confirmed: true, page_language: 'zh-CN' });
   const { data: accRows } = await a.from('nda_acceptances').select('version, language_shown, supplier_id').eq('user_id', su.id);
   ok('NDA: accepted with the language shown recorded (zh-CN), then RFQs open', accept.status === 201 && accRows?.length === 1 && accRows[0].language_shown === 'zh-CN' && accRows[0].supplier_id === sup.id && (await call('GET', '/api/supplier/rfqs', S1.cookie)).status === 200);
   const accA = await h.auditRows('nda.accept');

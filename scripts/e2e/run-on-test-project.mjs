@@ -36,6 +36,8 @@ let awake = null;
 if (process.platform === 'darwin') awake = spawn('caffeinate', ['-i', '-w', String(process.pid)], { stdio: 'ignore' });
 
 if (!skipBuild) {
+  const pinned = spawnSync('node', ['scripts/check-pinned-assets.mjs'], { stdio: 'inherit' });  // the pinned PDF font (2026-11-30)
+  if (pinned.status !== 0) process.exit(1);
   console.log('Building against the test project…');
   const b = spawnSync('npx', ['next', 'build'], { env: runEnv, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' });
   if (b.status !== 0) { console.error((b.stdout || '').split('\n').slice(-25).join('\n'), (b.stderr || '').slice(-2000)); process.exit(1); }

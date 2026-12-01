@@ -164,8 +164,10 @@ try {
   ok('supplier home (Chrome): before the NDA is accepted, only the gate shows', d.text.includes('Before you can see any RFQ') && !d.text.includes('Requests for quotation'));
   clean('supplier home with the NDA gate');
   d = await visit('/supplier/nda', S.jar);
-  await cdp.eval(`(() => { const c = document.querySelector('input[type="checkbox"]'); c.click(); return true; })()`); await sleep(300);
-  await click('I have read and accept this agreement'); await waitFor(`location.pathname === '/supplier' && !/Loading…/.test(document.body.innerText)`);
+  // 2026-11-30: the full acceptance form (both names, both ticks, then "I Accept").
+  await setVal('[data-testid="nda-company"]', 'ZZ SH Test Supplier'); await setVal('[data-testid="nda-representative"]', 'ZZ Test Representative');
+  await cdp.eval(`(() => { document.querySelector('[data-testid="nda-agree"]').click(); document.querySelector('[data-testid="nda-authority"]').click(); return true; })()`); await sleep(300);
+  await click('I Accept'); await waitFor(`location.pathname === '/supplier' && !/Loading…/.test(document.body.innerText)`);
   const { data: accRows } = await a.from('nda_acceptances').select('language_shown').eq('user_id', su.id);
   ok('NDA page (Chrome): accepted through the page, the language shown recorded', accRows?.length === 1 && accRows[0].language_shown === 'en-CA');
   const r = await h.rfq(A1.cookie, { title: `ZZ SH Work glove ${h.t}`, quantity: 500, unit: 'pair' });

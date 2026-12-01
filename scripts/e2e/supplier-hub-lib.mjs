@@ -115,7 +115,8 @@ export function hub(tag) {
   const acceptNda = async (cookie, who = 'supplier') => {
     const n = await (who ? scall(who, 'GET', '/api/supplier/nda', cookie) : call('GET', '/api/supplier/nda', cookie));
     const text = n.j.texts?.find((x) => x.governs) ?? n.j.texts?.[0];
-    return call('POST', '/api/supplier/nda/accept', cookie, { nda_version_id: text?.id });
+    // 2026-11-30: the full acceptance (both names, both ticks, the page language).
+    return call('POST', '/api/supplier/nda/accept', cookie, { nda_version_id: text?.id, company_name: 'ZZ SH Test Supplier', representative_name: 'ZZ Test Representative', agreed: true, authority_confirmed: true, page_language: 'en-CA' });
   };
   const customer = async (rep) => {
     const cu = await mk('cust');

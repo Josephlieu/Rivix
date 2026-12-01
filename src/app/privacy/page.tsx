@@ -33,6 +33,7 @@ export default async function PrivacyPage() {
             <p>
               {t('privacy.s1Body')}
             </p>
+            <p data-testid="privacy-nda-records">{t('privacy.ndaRecords')}</p>
           </section>
 
           <section className="space-y-4" id="language-location">

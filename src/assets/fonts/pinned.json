@@ -1,0 +1,22 @@
+{
+  "about": "Fonts the server uses for PDFs (2026-11-30, approved). Pinned: the build, the tests and the PDF code refuse a file whose SHA-256 differs. Licence: SIL Open Font License 1.1 (NotoSansSC-OFL.txt, kept with the font).",
+  "files": [
+    {
+      "file": "NotoSansSC-Regular.otf",
+      "sha256": "faa6c9df652116dde789d351359f3d7e5d2285a2b2a1f04a2d7244df706d5ea9",
+      "bytes": 8331336,
+      "use": "Chinese (and other non-Latin) characters typed by suppliers, in the NDA acceptance PDF",
+      "source": "https://github.com/notofonts/noto-cjk (Google's Noto CJK repository), Sans/SubsetOTF/SC/NotoSansSC-Regular.otf",
+      "commit": "165c01b46ea533872e002e0785ff17e44f6d97d8",
+      "licence": "NotoSansSC-OFL.txt"
+    },
+    {
+      "file": "NotoSansSC-OFL.txt",
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "bytes": 4301,
+      "use": "the font's licence (SIL OFL 1.1), from the same repository and commit (LICENSE at the root)",
+      "source": "https://github.com/notofonts/noto-cjk, LICENSE",
+      "commit": "165c01b46ea533872e002e0785ff17e44f6d97d8"
+    }
+  ]
+}
