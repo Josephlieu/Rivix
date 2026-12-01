@@ -1,6 +1,6 @@
 // A supplier login straight against the database (2026-11-29, approved). Live on the TEST project; proves that a real
 // supplier session, used from a browser-side client (the publishable key plus the supplier's own access token, exactly
-// what a browser could do), reads NOTHING: no row of any of the 62 public tables (including the supplier's own Supplier
+// what a browser could do), reads NOTHING: no row of any of the 71 public tables (including the supplier's own Supplier
 // Hub rows, which exist for this test: login link, NDA acceptance, invitation, RFQ, bid, revision), no bucket, no file
 // listing, no download and no signed link in any of the buckets (each holds a ZZ file for this test), and the two
 // helper functions a signed-in user may call answer "no". Phase 1 deliberately gives suppliers nothing in the database:
@@ -41,8 +41,8 @@ try {
   // table is covered without editing this test.
   const spec = await (await fetch(`${U}/rest/v1/`, { headers: { apikey: env.SUPABASE_SECRET_KEY, Accept: 'application/openapi+json' } })).json();
   const tables = Object.keys(spec.definitions ?? {}).sort();
-  // 2026-11-29 (approved): 61 -> 62 tables (family_translations, A2).
-  ok('tables: the list read from the database has the 62 public tables', tables.length === 62, `${tables.length}`);
+  // 2026-11-29 (approved): 61 -> 62 tables (family_translations, A2). 2026-12-01 (approved): 62 -> 71 (the 9 quote intake tables).
+  ok('tables: the list read from the database has the 71 public tables', tables.length === 71, `${tables.length}`);
   const withRows = [], readable = [], counted = [], reached = new Set();
   for (const tb of tables) {
     const all = await a.from(tb).select('*', { count: 'exact', head: true });
@@ -68,7 +68,8 @@ try {
 
   // ---- Every bucket ----------------------------------------------------------------------------------------------------------
   const { data: buckets } = await a.storage.listBuckets();
-  ok('buckets: all 10 exist and every one is private', buckets?.length === 10 && buckets.every((x) => !x.public), (buckets ?? []).map((x) => `${x.id}:${x.public}`).join(' '));
+  // 2026-12-01 (approved): 10 -> 11 buckets (pricing-documents, quote intake; private).
+  ok('buckets: all 11 exist and every one is private', buckets?.length === 11 && buckets.every((x) => !x.public), (buckets ?? []).map((x) => `${x.id}:${x.public}`).join(' '));
   for (const bk of buckets ?? []) {
     // a ZZ file in each bucket, so the checks are about a real file (PDF, or PNG where the bucket takes images only)
     const p = `zz-sh-dbaccess/${h.t}/zz-file`;

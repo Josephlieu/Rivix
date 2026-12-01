@@ -18,7 +18,10 @@ assertTestProject(env.NEXT_PUBLIC_SUPABASE_URL);
 // local test server sets it, and the app ignores it whenever it runs on Vercel (VERCEL=1), so it cannot work in production.
 // RIVIX_TEST_IP=1 (2026-11-27): the same for the caller's IP in the Supplier Hub rate limits (x-rivix-test-ip), so each test
 // gets its own key; also ignored on Vercel.
-const runEnv = { ...process.env, ...serverEnv(), RIVIX_TEST_GEO: '1', RIVIX_TEST_IP: '1' };
+// RIVIX_TEST_AI_STUB=1 (2026-12-01): quote documents are "read" by a stand-in that answers from a fixture named by the
+// document's SHA-256 (only with the x-rivix-test-ai: stub header; never on Vercel), so the e2e tests make no AI calls.
+// PRICING_AI_CONFIRMED is NOT set: without the header the real path refuses (the paid-API switch is tested that way).
+const runEnv = { ...process.env, ...serverEnv(), RIVIX_TEST_GEO: '1', RIVIX_TEST_IP: '1', RIVIX_TEST_AI_STUB: '1', PRICING_AI_CONFIRMED: '' };
 const skipBuild = process.argv.includes('--skip-build');
 const serveOnly = process.argv.includes('--serve-only');
 // Every Supabase setting the app reads comes from .env.testproject (via env.mjs), browser and server side alike; the legacy

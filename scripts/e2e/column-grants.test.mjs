@@ -5,7 +5,7 @@
 //   - the other 51 public tables (including account_change_requests, order_requests, templates, template_versions, audit_log,
 //     the 7 supplier and product record tables and the 16 Supplier Hub tables)
 //     are refused completely;
-//   - no insert, update or delete on any of the 62 tables;
+//   - no insert, update or delete on any of the 71 tables;
 //   - no function can be called through rpc except the two policy helpers (revoke_user_sessions and the rest refused);
 //   - anon gets nothing at all;
 //   - every portal, rep and admin page loads in headless Chrome with no refused database call and no page error, and
@@ -66,6 +66,8 @@ const ALL = {
 // "authenticated" too, and gets nothing (supplier-hub.test.mjs checks it with a real supplier session).
 // 2026-11-29 (approved: languages A2, column-grants to 62): family_translations added (62 tables); the French for families,
 // read by the customer catalogue routes and written by the admin family route only.
+// 2026-12-01 (approved: quote intake, column-grants to 71): the 9 pricing tables added (71 tables); admin only, through
+// server routes (supplier costs, landed costs and margins never reach a customer, rep or supplier).
 const CLOSED = {
   account_change_requests: 'id', order_requests: 'id', templates: 'key', template_versions: 'template_key', catalog_changes: 'id',
   garment_categories: 'key', garment_types: 'key', hiring_candidates: 'id', hiring_settings: 'id', link_reads: 'id', rep_activity: 'id',
@@ -77,6 +79,8 @@ const CLOSED = {
   supplier_users: 'user_id', supplier_invites: 'id', supplier_access_attempts: 'id', nda_versions: 'id', nda_acceptances: 'id', rfqs: 'id', rfq_admin: 'rfq_id',
   rfq_standards: 'rfq_id', rfq_files: 'id', rfq_invitations: 'rfq_id', bids: 'id', bid_revisions: 'id', bid_documents: 'id', bid_evaluations: 'id', awards: 'id', sourcing_settings: 'id',
   family_translations: 'family_id',
+  master_items: 'id', pricing_requests: 'id', pricing_request_lines: 'id', quote_documents: 'id', supplier_quote_lines: 'id', market_prices: 'id',
+  pricing_assumptions: 'id', price_reviews: 'id', approved_price_lines: 'request_line_id',
 };
 const TABLES = { ...Object.fromEntries(Object.entries(ALLOWED).map(([t, c]) => [t, c[0]])), ...CLOSED };
 // Functions nobody but the service role may call (rpc arguments are only there so PostgREST finds the function).
@@ -91,8 +95,10 @@ const CLOSED_FUNCTIONS = [
   ['rfq_guard', {}], ['bid_window_guard', {}], ['bid_identity_guard', {}], ['history_is_append_only', {}], ['nda_published_guard', {}],
   ['rfq_file_guard', {}], ['rfq_invitation_guard', {}], ['supplier_user_guard', {}],
   ['delete_test_supplier_hub_data', { p_rfq_ids: [], p_supplier_ids: [], p_user_ids: [] }],
+  // 2026-12-01: the quote intake test-only cleanup (test project only).
+  ['delete_test_quote_intake_data', { p_request_ids: [], p_master_item_ids: [], p_assumption_ids: [], p_document_ids: [], p_market_price_ids: [] }],
 ];
-ok('the test\'s column lists match the plan (10 tables; every allowed column is a real column)', Object.keys(ALLOWED).every((t) => ALLOWED[t].every((c) => ALL[t].includes(c))) && Object.keys(TABLES).length === 62);
+ok('the test\'s column lists match the plan (10 tables; every allowed column is a real column)', Object.keys(ALLOWED).every((t) => ALLOWED[t].every((c) => ALL[t].includes(c))) && Object.keys(TABLES).length === 71);
 
 // A refusal from the database's rights: 42501 "permission denied for ...". Row security's own refusal ("new row violates
 // row-level security policy", also 42501) does NOT count: this test is about the rights. For rpc, PostgREST may also say
@@ -149,7 +155,7 @@ async function checkRole(who, c, { ownRows = {}, mustBeAbleToCallHelpers }) {
   const open = (await pool(Object.entries(CLOSED), async ([tbl, col]) => { const r = await c.from(tbl).select(col).limit(1); return denied(r) ? null : `${tbl} (${code(r)})`; })).filter(Boolean);
   ok(`${who}: the ${Object.keys(CLOSED).length} other tables are refused (incl. account_change_requests, order_requests, templates, template_versions, audit_log, the 7 product record tables, the 8 catalogue tables, user_preferences, the 16 Supplier Hub tables)`, open.length === 0, open.join('; '));
 
-  // 4. Writes on all 62 tables: refused (insert, update, delete). The values never reach a row: the right is checked first.
+  // 4. Writes on all 71 tables: refused (insert, update, delete). The values never reach a row: the right is checked first.
   // (Each filter matches no row: the first column is never empty. A write that got through would change nothing.)
   // rep_signup_attempts.id is "generated always": writing it is refused before rights are checked, so use ip_hash there.
   // audit_log.id too (2026-11-21): use note there.
