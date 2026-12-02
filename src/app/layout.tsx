@@ -6,6 +6,7 @@ import { effectiveLocale } from "@/i18n/config";
 import { clientMessagesFor, messagesFor } from "@/i18n/dictionaries";
 import { errorTemplates } from "@/i18n/errors";
 import { selectedLocale } from "@/i18n/server";
+import { headers } from "next/headers";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -28,6 +29,8 @@ export default async function RootLayout({
 }>) {
   const selected = await selectedLocale('customer');
   const locale = effectiveLocale(selected, 'customer');
+  // On /admin and /rep pages (marked by the proxy) only the minimal shared wording; their layout sends the staff groups.
+  const staffArea = (await headers()).get("x-rivix-area") === "staff";
   return (
     <html
       lang={locale}
@@ -52,7 +55,7 @@ export default async function RootLayout({
         `}} />
       </head>
       <body className="min-h-full flex flex-col font-sans antialiased text-slate-900">
-        <I18nProvider selected={selected} locale={locale} messages={clientMessagesFor(locale)} templates={locale.startsWith("en") ? undefined : errorTemplates(messagesFor("en-CA"))}>{children}</I18nProvider>
+        <I18nProvider selected={selected} locale={locale} messages={clientMessagesFor(locale, staffArea ? "shell" : "public")} templates={staffArea || locale.startsWith("en") ? undefined : errorTemplates(messagesFor("en-CA"))}>{children}</I18nProvider>
       </body>
 
     </html>

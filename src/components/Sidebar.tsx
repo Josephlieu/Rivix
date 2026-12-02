@@ -25,6 +25,7 @@ import {
   Store,
   ShoppingCart,
   Heart,
+  Handshake,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import RepWidget from './RepWidget';
@@ -34,6 +35,7 @@ import type { MessageKey } from '@/i18n/translate';
 
 interface SidebarProps {
   mode: 'admin' | 'client' | 'rep';
+  dealRoom?: boolean; // the Deal Room link, only while an admin has it switched live (2026-12-01)
 }
 
 const adminLinks = [
@@ -92,7 +94,7 @@ const isLinkActive = (pathname: string, href: string, siblings: { href: string }
   return !siblings.some((l) => l.href !== href && l.href.length > href.length && (pathname === l.href || pathname.startsWith(l.href + '/')));
 };
 
-export default function Sidebar({ mode }: SidebarProps) {
+export default function Sidebar({ mode, dealRoom = false }: SidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const t = useT(); // staff pages get English (their layouts provide en-CA / en-US)
@@ -110,7 +112,7 @@ export default function Sidebar({ mode }: SidebarProps) {
     });
   };
   const c = collapsed; // the phone drawer is never collapsed: every "c &&" class below is lg: only
-  const links: { href: string; label: string; icon: typeof LayoutDashboard }[] = mode === 'admin' ? adminLinks : mode === 'rep' ? repLinks : clientLinks.map((l) => ({ ...l, label: t(l.key) }));
+  const links: { href: string; label: string; icon: typeof LayoutDashboard }[] = mode === 'admin' ? adminLinks : mode === 'rep' ? repLinks : (dealRoom ? [...clientLinks.slice(0, 3), { href: '/portal/deal-room', label: 'Deal Room', key: 'nav.dealRoom' as MessageKey, icon: Handshake }, ...clientLinks.slice(3)] : clientLinks).map((l) => ({ ...l, label: t(l.key) }));
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();

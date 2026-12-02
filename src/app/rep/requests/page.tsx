@@ -15,7 +15,7 @@ export default async function RepRequestsPage() {
         <h1 className="text-2xl font-bold text-slate-900">Customer requests</h1>
         <p className="text-slate-500">Reorders and quote requests from your customers. Create the order from the request, or decline it with a reason.</p>
       </div>
-      <RequestsBoard rows={rows} newOrderPath="/rep/orders/new" orderPath="/rep/orders" />
+      <RequestsBoard rows={rows} newOrderPath="/rep/orders/new" orderPath="/rep/orders" buildPath="/rep/deal-builds" />
       {/* Submitted sample requests from this rep's own customers (2026-11-26). Unsubmitted quote carts are never shown. */}
       <SampleRequests endpoint="/api/rep/sample-requests" canDecide />
     </div>

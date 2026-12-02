@@ -4,13 +4,22 @@ import { isAdminUser, isRepUser, isSupplierUser, homePathFor } from '@/lib/admin
 import { readAdminSession, adminNextStep } from '@/lib/admin-session';
 import { supabasePublicKey } from '@/lib/supabase-keys';
 
+// The staff area (2026-12-02): /admin and /rep requests carry this header to the page, so the root layout ships only the
+// minimal shared wording there (never the customer side's). A forged header could only change which public wording a
+// page ships (wording is never secret); each area's own layout still sends its own groups.
+const AREA_HEADER = 'x-rivix-area';
+// Every page goes through here (2026-12-02): a copy of the header sent by the browser is always removed, and only the
+// staff areas get it set, by the proxy itself.
+const staffNext = (request: NextRequest) => { const headers = new Headers(request.headers); headers.set(AREA_HEADER, 'staff'); return NextResponse.next({ request: { headers } }); };
+const cleanNext = (request: NextRequest) => { const headers = new Headers(request.headers); headers.delete(AREA_HEADER); return NextResponse.next({ request: { headers } }); };
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Gate all /admin routes — require a real login that has the admin role.
   // Every admin has their own email + password; all admins have equal access.
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {
-    let response = NextResponse.next({ request });
+    let response = staffNext(request);
 
     const supabase = createServerClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -22,7 +31,7 @@ export async function proxy(request: NextRequest) {
           },
           setAll(cookiesToSet) {
             cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-            response = NextResponse.next({ request });
+            response = staffNext(request);
             cookiesToSet.forEach(({ name, value, options }) =>
               response.cookies.set(name, value, options)
             );
@@ -53,7 +62,7 @@ export async function proxy(request: NextRequest) {
 
   // Rep area — only sales reps (and admins) may enter.
   if (pathname === '/rep' || pathname.startsWith('/rep/')) {
-    let response = NextResponse.next({ request });
+    let response = staffNext(request);
 
     const supabase = createServerClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -65,7 +74,7 @@ export async function proxy(request: NextRequest) {
           },
           setAll(cookiesToSet) {
             cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-            response = NextResponse.next({ request });
+            response = staffNext(request);
             cookiesToSet.forEach(({ name, value, options }) =>
               response.cookies.set(name, value, options)
             );
@@ -95,7 +104,7 @@ export async function proxy(request: NextRequest) {
 
   // Gate all /portal routes — require a real, logged-in Supabase session
   if (pathname.startsWith('/portal')) {
-    let response = NextResponse.next({ request });
+    let response = cleanNext(request);
 
     const supabase = createServerClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -107,7 +116,7 @@ export async function proxy(request: NextRequest) {
           },
           setAll(cookiesToSet) {
             cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-            response = NextResponse.next({ request });
+            response = cleanNext(request);
             cookiesToSet.forEach(({ name, value, options }) =>
               response.cookies.set(name, value, options)
             );
@@ -139,7 +148,7 @@ export async function proxy(request: NextRequest) {
   // area; a signed-out visitor goes to the supplier sign-in. Approval, suspension and the NDA are checked by the pages and
   // by every supplier API (supplier-session.ts).
   if (pathname === '/supplier' || pathname.startsWith('/supplier/')) {
-    let response = NextResponse.next({ request });
+    let response = cleanNext(request);
     const supabase = createServerClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       supabasePublicKey(),
@@ -150,7 +159,7 @@ export async function proxy(request: NextRequest) {
           },
           setAll(cookiesToSet) {
             cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-            response = NextResponse.next({ request });
+            response = cleanNext(request);
             cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
           },
         },
@@ -163,9 +172,11 @@ export async function proxy(request: NextRequest) {
     return response;
   }
 
-  return NextResponse.next();
+  return cleanNext(request);
 }
 
+// Every page (2026-12-02, so a browser-sent area header is removed everywhere); not the API routes, Next's own files or
+// static files (a dot in the last segment).
 export const config = {
-  matcher: ['/admin/:path*', '/portal/:path*', '/rep/:path*', '/supplier', '/supplier/:path*'],
+  matcher: ['/((?!api/|_next/|.*\\.[a-zA-Z0-9]+$).*)'],
 };

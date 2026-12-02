@@ -5,7 +5,7 @@
 //   - the other 51 public tables (including account_change_requests, order_requests, templates, template_versions, audit_log,
 //     the 7 supplier and product record tables and the 16 Supplier Hub tables)
 //     are refused completely;
-//   - no insert, update or delete on any of the 71 tables;
+//   - no insert, update or delete on any of the 78 tables;
 //   - no function can be called through rpc except the two policy helpers (revoke_user_sessions and the rest refused);
 //   - anon gets nothing at all;
 //   - every portal, rep and admin page loads in headless Chrome with no refused database call and no page error, and
@@ -81,6 +81,8 @@ const CLOSED = {
   family_translations: 'family_id',
   master_items: 'id', pricing_requests: 'id', pricing_request_lines: 'id', quote_documents: 'id', supplier_quote_lines: 'id', market_prices: 'id',
   pricing_assumptions: 'id', price_reviews: 'id', approved_price_lines: 'request_line_id',
+  // 2026-12-02 (approved: Deal Room, column-grants to 78): the 7 Deal Room tables; server routes only (the minimum price never leaves the server).
+  deal_room_settings: 'id', deal_industries: 'key', family_industries: 'family_id', deal_price_lists: 'id', deal_rule_versions: 'id', deal_builds: 'id', deal_marketing_consents: 'id',
 };
 const TABLES = { ...Object.fromEntries(Object.entries(ALLOWED).map(([t, c]) => [t, c[0]])), ...CLOSED };
 // Functions nobody but the service role may call (rpc arguments are only there so PostgREST finds the function).
@@ -97,8 +99,10 @@ const CLOSED_FUNCTIONS = [
   ['delete_test_supplier_hub_data', { p_rfq_ids: [], p_supplier_ids: [], p_user_ids: [] }],
   // 2026-12-01: the quote intake test-only cleanup (test project only).
   ['delete_test_quote_intake_data', { p_request_ids: [], p_master_item_ids: [], p_assumption_ids: [], p_document_ids: [], p_market_price_ids: [] }],
+  // 2026-12-02: the Deal Room version guard and its test-only cleanup (test project only).
+  ['deal_version_guard', {}], ['delete_test_deal_room_data', { p_family_ids: [], p_customer_ids: [], p_rule_version_ids: [], p_industry_keys: [] }],
 ];
-ok('the test\'s column lists match the plan (10 tables; every allowed column is a real column)', Object.keys(ALLOWED).every((t) => ALLOWED[t].every((c) => ALL[t].includes(c))) && Object.keys(TABLES).length === 71);
+ok('the test\'s column lists match the plan (10 tables; every allowed column is a real column)', Object.keys(ALLOWED).every((t) => ALLOWED[t].every((c) => ALL[t].includes(c))) && Object.keys(TABLES).length === 78);
 
 // A refusal from the database's rights: 42501 "permission denied for ...". Row security's own refusal ("new row violates
 // row-level security policy", also 42501) does NOT count: this test is about the rights. For rpc, PostgREST may also say
@@ -155,7 +159,7 @@ async function checkRole(who, c, { ownRows = {}, mustBeAbleToCallHelpers }) {
   const open = (await pool(Object.entries(CLOSED), async ([tbl, col]) => { const r = await c.from(tbl).select(col).limit(1); return denied(r) ? null : `${tbl} (${code(r)})`; })).filter(Boolean);
   ok(`${who}: the ${Object.keys(CLOSED).length} other tables are refused (incl. account_change_requests, order_requests, templates, template_versions, audit_log, the 7 product record tables, the 8 catalogue tables, user_preferences, the 16 Supplier Hub tables)`, open.length === 0, open.join('; '));
 
-  // 4. Writes on all 71 tables: refused (insert, update, delete). The values never reach a row: the right is checked first.
+  // 4. Writes on all 78 tables: refused (insert, update, delete). The values never reach a row: the right is checked first.
   // (Each filter matches no row: the first column is never empty. A write that got through would change nothing.)
   // rep_signup_attempts.id is "generated always": writing it is refused before rights are checked, so use ip_hash there.
   // audit_log.id too (2026-11-21): use note there.

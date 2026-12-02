@@ -2780,6 +2780,441 @@
       "status": "needs_review",
       "by": "AI draft (Claude)",
       "date": "2026-11-30"
+    },
+    "dealRoom.title": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.intro": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.label": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.notLive": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.loading": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.industry": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.all": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.headcount": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.headcountValue": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.headcountExact": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.from": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.priceOnQuote": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.perPerson": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.add": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.remove": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.inBuild": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.empty": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.units": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.unitPrice": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.lineTotal": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.total": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.range": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.discount": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.tierReached": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.tierNext": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.tiers": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.basisPeople": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.basisUnits": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.program": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.province": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.sites": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.term": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.termOneTime": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.termAnnual": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.termMultiYear": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.timeline": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.timelineAsap": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.timeline1to3": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.timeline3to6": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.timelineOver6": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.logos": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.nameTags": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.colour": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.fitKit": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.choose": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.embroidery": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.embroideryFree": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.nameTagsCharge": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.fitKitCharge": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.shippingFree": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.shippingQuoted": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.onQuoteLines": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.send": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.sendTitle": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.contactName": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.contactTitle": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.company": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.email": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.phone": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.renewalDate": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.notes": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.privacy": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.consent": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.sending": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.sent": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.toRep": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.toTeam": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.toQuote": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.toQuoteDone": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.saved": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.error": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.sizeSplit": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.provAB": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.provBC": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.provMB": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.provNB": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.provNL": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.provNS": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.provNT": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.provNU": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.provON": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.provPE": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.provQC": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.provSK": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "dealRoom.provYT": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "nav.dealRoom": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
+    },
+    "portal.requests.dealRoom": {
+      "status": "needs_review",
+      "by": "AI draft (Claude)",
+      "date": "2026-12-01"
     }
   }
 }

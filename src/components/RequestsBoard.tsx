@@ -8,7 +8,8 @@ import LocalDate from '@/components/LocalDate'; // the viewer's day, without a h
 import { specLines, type Spec } from '@/lib/catalog-families';
 
 export interface BoardRow {
-  id: string; kind: 'reorder' | 'quote'; status: 'open' | 'converted' | 'declined'; created_at: string;
+  id: string; kind: 'reorder' | 'quote' | 'deal_room'; status: 'open' | 'converted' | 'declined'; created_at: string;
+  build?: { id: string; currency: string; headcount: number | null; total: string | null; low: string | null; high: string | null } | null;
   items: { product_name: string; sizes: { size: string; qty: number }[]; branding: string | null; family_code?: string; spec?: Partial<Spec> | null }[];
   note: string | null; decline_reason: string | null; decided_by: string | null; decided_at: string | null;
   company: string; code: string; handler?: string; source_batch: string | null; order_id: string | null; order_batch: string | null;
@@ -18,7 +19,7 @@ export interface BoardRow {
 // "Create order" (the pre-filled New Order form) and "Decline" (with a reason the customer sees).
 // `rfq` (admin only, 2026-11-28): a "Create RFQ" button per item, which starts a draft RFQ for suppliers from that item
 // (no customer name is copied; the RFQ cannot open until an admin ticks "checked text, no customer details").
-export default function RequestsBoard({ rows, newOrderPath, orderPath, rfq = false }: { rows: BoardRow[]; newOrderPath: string; orderPath: string; rfq?: boolean }) {
+export default function RequestsBoard({ rows, newOrderPath, orderPath, rfq = false, buildPath }: { rows: BoardRow[]; newOrderPath: string; orderPath: string; rfq?: boolean; buildPath?: string }) {
   const router = useRouter();
   const [declining, setDeclining] = useState<string | null>(null);
   const [reason, setReason] = useState('');
@@ -51,7 +52,7 @@ export default function RequestsBoard({ rows, newOrderPath, orderPath, rfq = fal
         <div>
           <p className="font-bold text-slate-900">{r.company} <span className="text-xs font-semibold text-slate-400">{r.code}</span></p>
           <p className="text-xs text-slate-500">
-            {r.kind === 'reorder' ? `Reorder${r.source_batch ? ` of ${r.source_batch}` : ''}` : 'Quote request'} · <LocalDate value={r.created_at} time />
+            {r.kind === 'reorder' ? `Reorder${r.source_batch ? ` of ${r.source_batch}` : ''}` : r.kind === 'deal_room' ? 'Deal Room build' : 'Quote request'} · <LocalDate value={r.created_at} time />
             {r.handler ? ` · Handled by ${r.handler}` : ''}
           </p>
         </div>
@@ -69,6 +70,9 @@ export default function RequestsBoard({ rows, newOrderPath, orderPath, rfq = fal
           </li>
         ))}
       </ul>
+      {r.build && (
+        <p className="text-sm text-slate-700" data-testid="board-deal-build">Indicative {r.build.currency} {r.build.total ?? '–'} (likely {r.build.low ?? '–'} to {r.build.high ?? '–'}){r.build.headcount ? ` for ${r.build.headcount} people` : ''}{buildPath && <> · <Link href={`${buildPath}/${r.build.id}`} className="font-bold text-rivix hover:underline">Open the build</Link></>}</p>
+      )}
       {r.note && <p className="text-sm text-slate-600 bg-slate-50 rounded-xl px-3 py-2 whitespace-pre-line">Customer note: <span translate="no">{r.note}</span></p>}
       {r.status === 'open' && (declining === r.id ? (
         <div className="flex flex-wrap items-center gap-2">

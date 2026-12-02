@@ -12,7 +12,8 @@ export const isProtected = (key: string) => PROTECTED_PREFIXES.some((p) => key.s
 export const REQUIRED_NAMESPACES: Partial<Record<Locale, string[]>> = {
   // A2 (2026-11-29): the whole customer side, its emails and notifications, privacy and terms.
   'fr-CA': ['common', 'switcher', 'staff', 'home', 'certification', 'login', 'forgot', 'reset', 'notFound',
-    'nav', 'portal', 'catalog', 'categories', 'orderStatus', 'docType', 'docs', 'notifications', 'time', 'sizes', 'account', 'errors', 'email', 'notify', 'privacy', 'terms'],
+    'nav', 'portal', 'catalog', 'categories', 'orderStatus', 'docType', 'docs', 'notifications', 'time', 'sizes', 'account', 'errors', 'email', 'notify', 'privacy', 'terms',
+    'dealRoom'], // dealRoom (2026-12-01): the Deal Room, French from the start
   'zh-CN': ['switcher', 'supplier', 'nda', 'supplierEmail'], // supplierEmail (2026-11-30): emails to supplier logins (server only)
 };
 export type ReviewFile = { keys: Record<string, { status: 'needs_review' | 'reviewed'; by: string; date: string }> };

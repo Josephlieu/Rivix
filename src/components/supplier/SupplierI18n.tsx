@@ -7,5 +7,5 @@ import { selectedLocale } from '@/i18n/server';
 export default async function SupplierI18n({ children }: { children: React.ReactNode }) {
   const selected = await selectedLocale('supplier');
   const locale = effectiveLocale(selected, 'supplier');
-  return <I18nProvider selected={selected} locale={locale} messages={clientMessagesFor(locale)}><div lang={locale} className="contents">{children}</div></I18nProvider>;
+  return <I18nProvider selected={selected} locale={locale} messages={clientMessagesFor(locale, 'supplier')}><div lang={locale} className="contents">{children}</div></I18nProvider>;
 }

@@ -27,10 +27,30 @@ export const tFor = (locale: Locale): T => translator(locale, messagesFor(locale
 /** Groups only the server uses (emails, notifications as written, and the privacy and terms pages, drawn on the server).
  *  The browser never gets them (2026-11-29): smaller pages, and no server-only wording in a page's HTML. */
 export const SERVER_ONLY_GROUPS = ['email.', 'notify.', 'privacy.', 'terms.', 'supplierEmail.'] as const;
-const clientCache = new Map<Locale, Messages>();
-/** The messages a page sends to the browser: its locale's, without the server-only groups. */
-export const clientMessagesFor = (locale: Locale): Messages => {
-  let m = clientCache.get(locale);
-  if (!m) { m = Object.fromEntries(Object.entries(messagesFor(locale)).filter(([k]) => !SERVER_ONLY_GROUPS.some((g) => k.startsWith(g)))); clientCache.set(locale, m); }
+/** Which groups each part of the site sends to the browser (2026-12-02): a page gets only the wording its side uses.
+ *  public   = the root layout (sign-in, home, not found, and what every page shares); shell = the root layout on a staff
+ *  page (marked by the proxy); staff pages are English, so they need no customer error templates;
+ *  customer = the customer portal; staff = rep and admin pages (never Supplier Hub wording, never the customer's Deal
+ *  Room or account wording); supplier = the Supplier Hub. A provider deeper in the page replaces the root's messages. */
+export type MessageSide = 'public' | 'shell' | 'customer' | 'staff' | 'supplier';
+const PUBLIC_GROUPS = ['common', 'switcher', 'home', 'certification', 'login', 'forgot', 'reset', 'notFound', 'errors', 'time'] as const;
+export const SIDE_GROUPS: Record<MessageSide, readonly string[]> = {
+  public: PUBLIC_GROUPS,
+  shell: ['common', 'switcher', 'notFound'], // the root layout on a staff page (the staff layout adds the rest)
+  customer: [...PUBLIC_GROUPS, 'nav', 'portal', 'catalog', 'categories', 'orderStatus', 'docs', 'docType', 'notifications', 'sizes', 'account', 'dealRoom'],
+  staff: ['common', 'switcher', 'staff', 'notFound', 'time', 'nav', 'notifications', 'portal', 'catalog', 'certification', 'categories', 'sizes', 'docs', 'docType', 'orderStatus'],
+  supplier: ['common', 'switcher', 'notFound', 'errors', 'time', 'supplier', 'nda'],
+};
+const clientCache = new Map<string, Messages>();
+/** The messages a page sends to the browser: its side's groups in its locale, never the server-only groups. Every layout
+ *  passes its side; without one (checks only) it is every group a browser may ever get. */
+export const clientMessagesFor = (locale: Locale, side?: MessageSide): Messages => {
+  const key = `${side ?? 'any'}|${locale}`;
+  let m = clientCache.get(key);
+  if (!m) {
+    const groups = side ? SIDE_GROUPS[side] : null;
+    m = Object.fromEntries(Object.entries(messagesFor(locale)).filter(([k]) => !SERVER_ONLY_GROUPS.some((g) => k.startsWith(g)) && (!groups || groups.some((g) => k.startsWith(`${g}.`)))));
+    clientCache.set(key, m);
+  }
   return m;
 };

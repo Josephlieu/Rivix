@@ -21,7 +21,7 @@ export default async function AdminLayout({
   const locale = effectiveLocale(selected, 'staff');
 
   return (
-    <I18nProvider selected={selected} locale={locale} messages={clientMessagesFor(locale)}>
+    <I18nProvider selected={selected} locale={locale} messages={clientMessagesFor(locale, 'staff')}>
     <div lang={locale} className="flex h-screen overflow-hidden bg-slate-50">
       <Sidebar mode="admin" />
       <div className="flex-1 flex flex-col h-full overflow-hidden w-full">

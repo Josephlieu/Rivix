@@ -14,7 +14,7 @@ import SampleRequests from '@/components/catalog/SampleRequests';
 import { ONE_SIZE, type Spec } from '@/lib/catalog-families';
 
 interface Req {
-  id: string; kind: 'reorder' | 'quote'; status: 'open' | 'converted' | 'declined'; note: string | null; decline_reason: string | null;
+  id: string; kind: 'reorder' | 'quote' | 'deal_room'; status: 'open' | 'converted' | 'declined'; note: string | null; decline_reason: string | null;
   decided_at: string | null; created_at: string; items: { product_name: string; family_id?: string; sizes: { size: string; qty: number }[]; branding?: string | null; spec?: Partial<Spec> | null }[];
   source: { batch_number: string } | null; order: { batch_number: string } | null;
 }
@@ -71,7 +71,7 @@ function RequestsInner() {
         {requests.map((r) => (
           <div key={r.id} className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 sm:p-5 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-bold text-slate-900">{r.kind === 'reorder' ? (r.source ? t('portal.requests.reorderOf', { batch: r.source.batch_number }) : t('portal.requests.reorder')) : t('portal.requests.quote')}</p>
+              <p className="font-bold text-slate-900">{r.kind === 'reorder' ? (r.source ? t('portal.requests.reorderOf', { batch: r.source.batch_number }) : t('portal.requests.reorder')) : r.kind === 'deal_room' ? t('portal.requests.dealRoom') : t('portal.requests.quote')}</p>
               <span className="text-[11px] text-slate-400">{t('portal.requests.sentOn', { date: formatDate(r.created_at, undefined, locale) })}</span>
             </div>
             <ul className="text-sm text-slate-600 space-y-0.5">

@@ -3,7 +3,13 @@ import NotificationBell from '@/components/NotificationBell';
 import AccountMenu from '@/components/AccountMenu';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import { createSupabaseServerClient } from '@/lib/supabase-server';
-import { getT } from '@/i18n/server';
+import { getT, selectedLocale } from '@/i18n/server';
+import { I18nProvider } from '@/i18n/client';
+import { effectiveLocale } from '@/i18n/config';
+import { clientMessagesFor, messagesFor } from '@/i18n/dictionaries';
+import { errorTemplates } from '@/i18n/errors';
+import { createAdminClient } from '@/lib/supabase-admin';
+import { dealSettings } from '@/lib/deal-room/server';
 
 export default async function PortalLayout({
   children,
@@ -39,9 +45,13 @@ export default async function PortalLayout({
     }
   }
 
+  // The customer side's wording (2026-12-02): the root layout ships only the public groups; this adds the portal's.
+  const selected = await selectedLocale('customer');
+  const locale = effectiveLocale(selected, 'customer');
   return (
+    <I18nProvider selected={selected} locale={locale} messages={clientMessagesFor(locale, 'customer')} templates={locale.startsWith('en') ? undefined : errorTemplates(messagesFor('en-CA'))}>
     <div className="flex h-screen overflow-hidden bg-slate-50">
-      <Sidebar mode="client" />
+      <Sidebar mode="client" dealRoom={(await dealSettings(createAdminClient())).live} />
       <div className="flex-1 flex flex-col h-full overflow-hidden w-full">
         <header className="flex-shrink-0 h-16 lg:h-20 bg-white border-b border-slate-200 flex items-center justify-between px-6 lg:px-8">
           <div className="flex items-center gap-4">
@@ -62,5 +72,6 @@ export default async function PortalLayout({
         </main>
       </div>
     </div>
+    </I18nProvider>
   );
 }

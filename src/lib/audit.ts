@@ -142,6 +142,17 @@ export const AUDIT_ACTIONS = {
   'pricing_review.manager_signoff': 'Pricing line signed off by a manager (second admin)',
   'pricing_review.reopen': 'Pricing line reopened',
   'pricing.export': 'Approved prices exported (Excel)',
+  // Deal Room (2026-12-01, approved).
+  'deal_settings.edit': 'Deal Room settings changed (live switch, second approval)',
+  'deal_price.create': 'Deal Room price list version saved',
+  'deal_price.approve': 'Deal Room price list version approved by a second admin',
+  'deal_rules.create': 'Deal Room rules version saved',
+  'deal_rules.approve': 'Deal Room rules version approved by a second admin',
+  'deal_industry.create': 'Deal Room industry added',
+  'deal_industry.edit': 'Deal Room industry edited',
+  'deal_industry.order': 'Deal Room families and their order in an industry changed',
+  'deal_build.send': 'Deal Room build sent to the rep (customer)',
+  'deal_build.to_quote': 'Deal Room build added to the quote cart (customer)',
 } as const;
 export type AuditAction = keyof typeof AUDIT_ACTIONS;
 export const isAuditAction = (v: unknown): v is AuditAction => typeof v === 'string' && Object.prototype.hasOwnProperty.call(AUDIT_ACTIONS, v);

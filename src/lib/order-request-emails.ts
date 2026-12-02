@@ -17,23 +17,23 @@ export function orderRequestEmail(c: {
   to: string | null;
   handler: 'rep' | 'admin';
   company: string;
-  kind: 'reorder' | 'quote';
+  kind: 'reorder' | 'quote' | 'deal_room';
   sourceBatch?: string | null;
   items: Item[];
   note?: string | null;
 }) {
   const base = siteUrl();
   const link = base ? `${base}${c.handler === 'rep' ? '/rep/requests' : '/admin/requests'}` : '';
-  const what = c.kind === 'reorder' ? `a reorder${c.sourceBatch ? ` of ${c.sourceBatch}` : ''}` : 'a quote';
+  const what = c.kind === 'reorder' ? `a reorder${c.sourceBatch ? ` of ${c.sourceBatch}` : ''}` : c.kind === 'deal_room' ? 'a Deal Room build (an indicative estimate)' : 'a quote';
   const intro = `${c.company} sent ${what}. Review it and turn it into an order, or decline it with a reason.`;
   const lines = itemLines(c.items);
   return {
     to: c.to,
-    subject: c.kind === 'reorder' ? `Reorder request from ${c.company}` : `Quote request from ${c.company}`,
+    subject: c.kind === 'reorder' ? `Reorder request from ${c.company}` : c.kind === 'deal_room' ? `Deal Room build from ${c.company}` : `Quote request from ${c.company}`,
     text: [intro, lines.join('\n'), c.note ? `Note from the customer:\n${c.note}` : '', link ? `Open the requests: ${link}` : '', 'RIVIX portal'].filter(Boolean).join('\n\n'),
     html: renderEmailHtml({
       preheader: intro,
-      title: c.kind === 'reorder' ? 'New reorder request' : 'New quote request',
+      title: c.kind === 'reorder' ? 'New reorder request' : c.kind === 'deal_room' ? 'New Deal Room build' : 'New quote request',
       paragraphs: [intro],
       // What the customer typed (product names, spec, note) is plain text: escaped, never linkified.
       customerText: [lines.join('\n'), ...(c.note ? [`Note from the customer:\n${c.note}`] : [])],
